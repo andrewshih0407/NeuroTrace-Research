@@ -39,6 +39,7 @@
   "handwriting\\paper_permutation.py",
   "handwriting\\paper_round10_hw.py",
   "handwriting\\paper_round10_report.py",
+  "handwriting\\r10d_figure.py",
   "handwriting\\r10d_uci_spiral.py",
   "handwriting\\r5_attribution.py",
   "handwriting\\r5_figures.py",
