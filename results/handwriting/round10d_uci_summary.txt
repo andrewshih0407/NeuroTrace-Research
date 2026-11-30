@@ -1,0 +1,10 @@
+NeuroTrace Round 10d: frozen Zham spiral model on UCI tablet spirals (rules in r10d_uci_spiral.py)
+Rendering thickness T = 4 (Zham median ink coverage 0.1680; UCI median at T: 1: 0.0855, 2: 0.1332, 3: 0.1575, 4: 0.1644, 5: 0.1889, 6: 0.2058, 7: 0.2199, 8: 0.2360)
+Frozen model candidate selected on all Zham spiral persons: effnetv2b0 (inner person bal acc effnetv2b0 0.828, effnetv2s 0.762, convnext_t 0.790, mean_logodds 0.756)
+Reference: Zham spiral inside its own CV, AUC 0.836 [0.662, 0.961] (Round 7, 28 persons)
+
+  primary_static_hw        AUC 0.824 [0.682, 0.934], one-sided p 0.0004; acc 0.675 [0.509, 0.814] (27/40), sens 0.560, spec 0.867, bal acc 0.713; mean score PD 0.540 / HC 0.180 (n 25 PD / 15 HC)
+  secondary_dynamic_hw     AUC 0.696 [0.523, 0.850], one-sided p 0.0207; acc 0.675 [0.509, 0.814] (27/40), sens 0.760, spec 0.533, bal acc 0.647; mean score PD 0.691 / HC 0.426 (n 25 PD / 15 HC)
+  secondary_static_allpd   AUC 0.836 [0.722, 0.932], one-sided p 0.0000; acc 0.632 [0.513, 0.739] (48/76), sens 0.574, spec 0.867, bal acc 0.720; mean score PD 0.567 / HC 0.180 (n 61 PD / 15 HC); dropped ['H_p000-0017.txt']
+
+VERDICT (primary): transfers
