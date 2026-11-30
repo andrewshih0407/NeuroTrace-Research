@@ -1,0 +1,11 @@
+# Exact versions that ran rounds 4-5 on the laptop (Python 3.11.9).
+# scikit-learn MUST be 1.8.0: earlier versions assign StratifiedGroupKFold
+# folds differently and round 5's reproduction gate will abort.
+scikit-learn==1.8.0
+numpy==2.4.3
+scipy==1.17.1
+tensorflow==2.21.0
+keras==3.13.2
+opencv-python-headless==5.0.0.93
+Pillow==12.3.0
+matplotlib==3.11.0

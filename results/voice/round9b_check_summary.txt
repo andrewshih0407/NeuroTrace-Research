@@ -1,0 +1,21 @@
+NeuroTrace Round 9b check: does the frozen KCL model use speech or recording conditions?
+========================================================================
+
+Rules: docstring of scripts/r9b_check.py, SHA-256 79a87d3a8fbfb7ce12faf2621c3bff7cdac6037b2e141dd9eb5329dd882e68f6 (round9b_rules_hash.txt), written before
+running. Amendments A1-A7 are in the docstring and were fixed before running.
+Run 2026-11-30T03:23:43. Cohort: Italian reading, PD vs elderly HC, 16 kHz-native, 38 persons (17 PD / 21 HC).
+Checks: rebuilt E1 (KCL only, C = 0.1) reproduces saved Round 9 E1 person probabilities, max diff 0.0e+00; embedder reproduces stored embeddings, max diff 0.0e+00; recomputed silence
+diagnostic person AUC 0.992 (saved 0.992). n was recomputed (per-person values were not saved).
+
+E1 on full speech (reference):  AUC 0.759 [0.594, 0.904], one-sided Mann-Whitney p 0.0035, persons 38 (17 PD / 21 HC)
+TEST 1 silence-only input:      AUC 0.706 [0.530, 0.858], one-sided Mann-Whitney p 0.0161, persons 38 (17 PD / 21 HC)
+  dropped (< one full 1 s window of non-speech): PD {'recordings': 0, 'persons': 0}, HC {'recordings': 0, 'persons': 0}
+  TEST 1 VERDICT: conditions used
+TEST 1b speech-only input (secondary, no verdict): AUC 0.667 [0.477, 0.829], one-sided Mann-Whitney p 0.0416, persons 38 (17 PD / 21 HC)
+
+TEST 2 (statsmodels Logit (unpenalized)): adding s to label ~ d + n: LR 0.751, p 0.3862; coef s 1.315 [-2.204, 4.833]; in-sample AUC M0 0.992, M1 0.994
+  Spearman s vs n: PD rho 0.270 (p 0.295, n 17); HC rho 0.035 (p 0.880, n 21)
+  Spearman s vs d: PD rho 0.162 (p 0.534, n 17); HC rho 0.228 (p 0.320, n 21)
+  TEST 2 VERDICT: not shown to add (n = 38)
+
+OVERALL E1 WORDING: E1 transfers but partly through recording conditions.

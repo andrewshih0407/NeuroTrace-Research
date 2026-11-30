@@ -1,0 +1,91 @@
+{
+ "rules_sha256": "79a87d3a8fbfb7ce12faf2621c3bff7cdac6037b2e141dd9eb5329dd882e68f6",
+ "checks": {
+  "e1_reproduction_max_diff": 0.0,
+  "embedder_max_diff": 0.0,
+  "silence_diag_auc": 0.9915966386554621,
+  "C": 0.1
+ },
+ "e1_full_speech": {
+  "n_persons": 38,
+  "n_pd": 17,
+  "n_hc": 21,
+  "auc": 0.7591036414565826,
+  "auc_ci": [
+   0.593726194598338,
+   0.9043545150501672
+  ],
+  "mann_whitney_one_sided_p": 0.00345737788234404
+ },
+ "test1_silence_only": {
+  "n_persons": 38,
+  "n_pd": 17,
+  "n_hc": 21,
+  "auc": 0.7058823529411765,
+  "auc_ci": [
+   0.5297390109890109,
+   0.8579545454545454
+  ],
+  "mann_whitney_one_sided_p": 0.01605161660385902,
+  "dropped": {
+   "PD": {
+    "recordings": 0,
+    "persons": 0
+   },
+   "HC": {
+    "recordings": 0,
+    "persons": 0
+   }
+  }
+ },
+ "test1_verdict": "conditions used",
+ "test1b_speech_only": {
+  "n_persons": 38,
+  "n_pd": 17,
+  "n_hc": 21,
+  "auc": 0.6666666666666666,
+  "auc_ci": [
+   0.47691135734072027,
+   0.8291622899159662
+  ],
+  "mann_whitney_one_sided_p": 0.04162672183617031
+ },
+ "test2": {
+  "method": "statsmodels Logit (unpenalized)",
+  "lr_statistic": 0.7509523741662703,
+  "lr_p_chi2_1df": 0.38617487090289637,
+  "coef_s": 1.3145869341164165,
+  "coef_s_wald_95ci": [
+   -2.203698993873848,
+   4.832872862106681
+  ],
+  "in_sample_auc_M0": 0.9915966386554621,
+  "in_sample_auc_M1": 0.9943977591036414,
+  "spearman_s_vs_n": {
+   "PD": {
+    "rho": 0.26960784313725494,
+    "p": 0.2953357994714052,
+    "n": 17
+   },
+   "HC": {
+    "rho": 0.03506493506493507,
+    "p": 0.8800592616595699,
+    "n": 21
+   }
+  },
+  "spearman_s_vs_d": {
+   "PD": {
+    "rho": 0.16216265163960053,
+    "p": 0.5340580009300023,
+    "n": 17
+   },
+   "HC": {
+    "rho": 0.2279961146555304,
+    "p": 0.32022036369109563,
+    "n": 21
+   }
+  }
+ },
+ "test2_verdict": "not shown to add (n = 38)",
+ "overall": "E1 transfers but partly through recording conditions."
+}

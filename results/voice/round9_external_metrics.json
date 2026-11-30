@@ -1,0 +1,362 @@
+{
+ "E1_frozen_model": {
+  "trained_on": "KCL ReadText, all persons",
+  "C": 0.1,
+  "inner_scores": [
+   0.6949404761904762,
+   0.8199404761904762,
+   0.8273809523809523,
+   0.8273809523809523
+  ],
+  "kcl_persons": 37
+ },
+ "E1_primary_reading_PD_vs_EHC_16k": {
+  "n_units": 38,
+  "units_by_class": {
+   "HC": 21,
+   "PD": 17
+  },
+  "n_persons": 38,
+  "persons_by_class": {
+   "HC": 21,
+   "PD": 17
+  },
+  "majority_floor": 0.5526315789473685,
+  "accuracy": 0.6052631578947368,
+  "accuracy_ci_clopper_pearson": [
+   0.4338615386095287,
+   0.7596121063560045
+  ],
+  "correct": "23/38",
+  "confusion_rows_true_cols_pred": [
+   [
+    9,
+    12
+   ],
+   [
+    3,
+    14
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 0.7591036414565826,
+  "auc_ci": [
+   0.5826268859816655,
+   0.9038586956521738
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 0.8235294117647058,
+  "specificity": 0.42857142857142855,
+  "positive_class": "PD"
+ },
+ "E1s_all_files_device_confounded": {
+  "n_units": 45,
+  "units_by_class": {
+   "HC": 21,
+   "PD": 24
+  },
+  "n_persons": 45,
+  "persons_by_class": {
+   "HC": 21,
+   "PD": 24
+  },
+  "majority_floor": 0.5333333333333333,
+  "accuracy": 0.6222222222222222,
+  "accuracy_ci_clopper_pearson": [
+   0.4654101126463727,
+   0.7623217552722018
+  ],
+  "correct": "28/45",
+  "confusion_rows_true_cols_pred": [
+   [
+    9,
+    12
+   ],
+   [
+    5,
+    19
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 0.7321428571428572,
+  "auc_ci": [
+   0.5711388439935351,
+   0.8750138888888888
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 0.7916666666666666,
+  "specificity": 0.42857142857142855,
+  "positive_class": "PD"
+ },
+ "E1s_with_young_controls_16k": {
+  "n_units": 53,
+  "units_by_class": {
+   "HC": 36,
+   "PD": 17
+  },
+  "n_persons": 53,
+  "persons_by_class": {
+   "HC": 36,
+   "PD": 17
+  },
+  "majority_floor": 0.6792452830188679,
+  "accuracy": 0.6981132075471698,
+  "accuracy_ci_clopper_pearson": [
+   0.556565984160423,
+   0.8165979838178478
+  ],
+  "correct": "37/53",
+  "confusion_rows_true_cols_pred": [
+   [
+    23,
+    13
+   ],
+   [
+    3,
+    14
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 0.8480392156862745,
+  "auc_ci": [
+   0.7333333333333334,
+   0.9403508771929825
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 0.8235294117647058,
+  "specificity": 0.6388888888888888,
+  "positive_class": "PD"
+ },
+ "E2_internal_cv_reading_16k": {
+  "n_units": 38,
+  "units_by_class": {
+   "HC": 21,
+   "PD": 17
+  },
+  "n_persons": 38,
+  "persons_by_class": {
+   "HC": 21,
+   "PD": 17
+  },
+  "majority_floor": 0.5526315789473685,
+  "accuracy": 1.0,
+  "accuracy_ci_clopper_pearson": [
+   0.9074872385841217,
+   1.0
+  ],
+  "correct": "38/38",
+  "confusion_rows_true_cols_pred": [
+   [
+    21,
+    0
+   ],
+   [
+    0,
+    17
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 1.0,
+  "auc_ci": [
+   1.0,
+   1.0
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 1.0,
+  "specificity": 1.0,
+  "positive_class": "PD"
+ },
+ "E3_stopwatch_baseline_reading_16k": {
+  "n_units": 38,
+  "units_by_class": {
+   "HC": 21,
+   "PD": 17
+  },
+  "n_persons": 38,
+  "persons_by_class": {
+   "HC": 21,
+   "PD": 17
+  },
+  "majority_floor": 0.5526315789473685,
+  "accuracy": 0.7105263157894737,
+  "accuracy_ci_clopper_pearson": [
+   0.5409679330760563,
+   0.8457537132120901
+  ],
+  "correct": "27/38",
+  "confusion_rows_true_cols_pred": [
+   [
+    20,
+    1
+   ],
+   [
+    10,
+    7
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 0.6834733893557423,
+  "auc_ci": [
+   0.48055555555555557,
+   0.855072463768116
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 0.4117647058823529,
+  "specificity": 0.9523809523809523,
+  "positive_class": "PD"
+ },
+ "E2s_internal_cv_all_files_device_confounded": {
+  "n_units": 45,
+  "units_by_class": {
+   "HC": 21,
+   "PD": 24
+  },
+  "n_persons": 45,
+  "persons_by_class": {
+   "HC": 21,
+   "PD": 24
+  },
+  "majority_floor": 0.5333333333333333,
+  "accuracy": 0.9555555555555556,
+  "accuracy_ci_clopper_pearson": [
+   0.8485070997566616,
+   0.9945715112997622
+  ],
+  "correct": "43/45",
+  "confusion_rows_true_cols_pred": [
+   [
+    20,
+    1
+   ],
+   [
+    1,
+    23
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 0.9742063492063492,
+  "auc_ci": [
+   0.9051289290419725,
+   1.0
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 0.9583333333333334,
+  "specificity": 0.9523809523809523,
+  "positive_class": "PD"
+ },
+ "E4a_frozen_figshare_a_to_italian_a_16k": {
+  "n_units": 39,
+  "units_by_class": {
+   "HC": 22,
+   "PD": 17
+  },
+  "n_persons": 39,
+  "persons_by_class": {
+   "HC": 22,
+   "PD": 17
+  },
+  "majority_floor": 0.5641025641025641,
+  "accuracy": 0.3076923076923077,
+  "accuracy_ci_clopper_pearson": [
+   0.1701959029646966,
+   0.47569139154169165
+  ],
+  "correct": "12/39",
+  "confusion_rows_true_cols_pred": [
+   [
+    6,
+    16
+   ],
+   [
+    11,
+    6
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 0.267379679144385,
+  "auc_ci": [
+   0.10857142857142858,
+   0.45004679144385007
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 0.35294117647058826,
+  "specificity": 0.2727272727272727,
+  "positive_class": "PD",
+  "C": 1
+ },
+ "E4b_internal_cv_italian_a_16k": {
+  "n_units": 39,
+  "units_by_class": {
+   "HC": 22,
+   "PD": 17
+  },
+  "n_persons": 39,
+  "persons_by_class": {
+   "HC": 22,
+   "PD": 17
+  },
+  "majority_floor": 0.5641025641025641,
+  "accuracy": 0.9230769230769231,
+  "accuracy_ci_clopper_pearson": [
+   0.7912980787735351,
+   0.9838466996893416
+  ],
+  "correct": "36/39",
+  "confusion_rows_true_cols_pred": [
+   [
+    21,
+    1
+   ],
+   [
+    2,
+    15
+   ]
+  ],
+  "class_order": [
+   "HC",
+   "PD"
+  ],
+  "auc": 0.9786096256684492,
+  "auc_ci": [
+   0.9342838345864661,
+   1.0
+  ],
+  "valid_draws": 2000,
+  "sensitivity": 0.8823529411764706,
+  "specificity": 0.9545454545454546,
+  "positive_class": "PD"
+ },
+ "inventory": {
+  "files_used": 222,
+  "by_group_task_sr": {
+   "PD|reading|44100": 20,
+   "PD|vowel_a|44100": 20,
+   "PD|reading|16000": 31,
+   "PD|vowel_a|16000": 35,
+   "EHC|reading|16000": 42,
+   "EHC|vowel_a|16000": 44,
+   "YHC|reading|16000": 30
+  }
+ }
+}

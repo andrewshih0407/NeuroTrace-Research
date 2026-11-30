@@ -1,0 +1,74 @@
+NeuroTrace Round 7 - PART H7 (handwriting) summary
+============================================================
+
+PROVENANCE
+This analysis plan (Round 7, PART H7) was fixed before running. No rule, threshold, feature, fold or
+metric was changed after seeing results. Every number is reported, including worse ones. No earlier
+result file was overwritten (caches in results_cv/_round7_partial and data/round7_variants).
+Round-5 reference substitution (carried from Round 6): round5_summary.txt / round5_metrics.json are
+not on this laptop; results_cv/_round5_partial/analysis1.json is the Round-5 reference.
+Pre-stated choices where the plan was silent are in r7h_common.py (docstring), written before any
+Round 7 handwriting number existed and before mask v2 touched a NewHandPD image. The template chroma
+cut (25) was set from HandPD pixels only (95th percentile of Round-5 template-pixel chroma).
+Folds: round-4 StratifiedGroupKFold(5) x 3, seeds 42-44, sklearn 1.8.0. Keras (B0) on CPU (no TF GPU
+on native Windows); EfficientNetV2-S and ConvNeXt-T on the RTX 5060 via torch.
+Schedule: run on 2026-11-29.
+
+H7.1 INK MASK v2 QC (coverage = fraction of ink-v2 pixels, native size; pass band 0.5x-2.0x of HandPD training on white-paper NewHandPD)
+  HandPD meander: v2 mean 0.1487 (median 0.1408, max 0.521, empty 0, >60% 0); round-5 mask mean 0.1442
+  HandPD spiral: v2 mean 0.1434 (median 0.1326, max 0.378, empty 0, >60% 0); round-5 mask mean 0.1399
+  Zham spiral: v2 mean 0.1767 (median 0.1684, max 0.349, empty 0, >60% 0); round-5 mask mean 0.1760
+  Zham wave: v2 mean 0.1430 (median 0.1346, max 0.456, empty 0, >60% 0); round-5 mask mean 0.1437
+  NewHandPD meander handpd_style (36 images): v2 mean 0.1528 (empty 0); round-5 mask mean 0.1476
+  NewHandPD meander white_paper (84 images): v2 mean 0.0591 (empty 0); round-5 mask mean 0.0449
+  NewHandPD spiral handpd_style (36 images): v2 mean 0.1475 (empty 0); round-5 mask mean 0.1437
+  NewHandPD spiral white_paper (84 images): v2 mean 0.0503 (empty 0); round-5 mask mean 0.0357
+  CHECK meander: white-paper 0.0591 / HandPD training 0.1487 = 0.40x -> FAIL
+  CHECK spiral: white-paper 0.0503 / HandPD training 0.1434 = 0.35x -> FAIL
+  => INK MASK v2 FAILED QC.
+  It recovers more white-paper ink than the round-5 mask but stays below half of the HandPD
+  training coverage, so the mask is reported as failed and H7.2 was not run (pre-stated rule).
+  H7.3 therefore uses the Round 5 strokes-only input (within-dataset CV only).
+
+H7.2 STROKES-ONLY v2
+  NOT RUN: ink mask v2 failed QC (see h71_qc); H7.2 not run, as pre-stated.
+
+H7.3 NESTED BACKBONE SELECTION on strokes-only input (strokes_r5); candidates B0 / EfficientNetV2-S / ConvNeXt-T / mean log-odds
+  HandPD meander: picks in 15 outer folds {'effnetv2b0': 1, 'effnetv2s': 3, 'convnext_t': 9, 'mean_logodds': 2}
+      SELECTED          acc 0.913 [0.836, 0.962], sens 0.973, spec 0.667, AUC 0.926 [0.821, 0.992] (n 92: 18 HC / 74 PD, floor 0.804); McNemar vs B0 candidate 1 vs 1, p = 1.0000
+      effnetv2b0        acc 0.913 [0.836, 0.962], sens 0.973, spec 0.667, AUC 0.904 [0.799, 0.982] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      effnetv2s         acc 0.924 [0.849, 0.969], sens 0.986, spec 0.667, AUC 0.896 [0.803, 0.975] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      convnext_t        acc 0.891 [0.809, 0.947], sens 0.946, spec 0.667, AUC 0.926 [0.820, 0.991] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      mean_logodds      acc 0.924 [0.849, 0.969], sens 0.986, spec 0.667, AUC 0.916 [0.819, 0.986] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+  HandPD spiral: picks in 15 outer folds {'effnetv2b0': 8, 'effnetv2s': 3, 'convnext_t': 3, 'mean_logodds': 1}
+      SELECTED          acc 0.891 [0.809, 0.947], sens 0.946, spec 0.667, AUC 0.872 [0.753, 0.966] (n 92: 18 HC / 74 PD, floor 0.804); McNemar vs B0 candidate 1 vs 1, p = 1.0000
+      effnetv2b0        acc 0.891 [0.809, 0.947], sens 0.946, spec 0.667, AUC 0.882 [0.770, 0.971] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      effnetv2s         acc 0.891 [0.809, 0.947], sens 0.959, spec 0.611, AUC 0.873 [0.755, 0.969] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      convnext_t        acc 0.891 [0.809, 0.947], sens 0.959, spec 0.611, AUC 0.914 [0.836, 0.979] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      mean_logodds      acc 0.902 [0.822, 0.954], sens 0.959, spec 0.667, AUC 0.882 [0.774, 0.971] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+  Zham spiral: picks in 15 outer folds {'effnetv2b0': 8, 'effnetv2s': 2, 'convnext_t': 5, 'mean_logodds': 0}
+      SELECTED          acc 0.786 [0.590, 0.917], sens 0.733, spec 0.846, AUC 0.856 [0.701, 0.974] (n 28: 13 HC / 15 PD, floor 0.536); McNemar vs B0 candidate 3 vs 1, p = 0.6250
+      effnetv2b0        acc 0.714 [0.513, 0.868], sens 0.600, spec 0.846, AUC 0.836 [0.662, 0.961] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+      effnetv2s         acc 0.643 [0.441, 0.814], sens 0.533, spec 0.769, AUC 0.749 [0.547, 0.925] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+      convnext_t        acc 0.750 [0.551, 0.893], sens 0.600, spec 0.923, AUC 0.928 [0.818, 1.000] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+      mean_logodds      acc 0.786 [0.590, 0.917], sens 0.667, spec 0.923, AUC 0.877 [0.733, 0.984] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+  Zham wave: picks in 15 outer folds {'effnetv2b0': 4, 'effnetv2s': 8, 'convnext_t': 2, 'mean_logodds': 1}
+      SELECTED          acc 0.786 [0.590, 0.917], sens 0.733, spec 0.846, AUC 0.887 [0.733, 0.990] (n 28: 13 HC / 15 PD, floor 0.536); McNemar vs B0 candidate 0 vs 3, p = 0.2500
+      effnetv2b0        acc 0.893 [0.718, 0.977], sens 0.800, spec 1.000, AUC 0.897 [0.740, 1.000] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+      effnetv2s         acc 0.786 [0.590, 0.917], sens 0.733, spec 0.846, AUC 0.908 [0.769, 0.994] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+      convnext_t        acc 0.786 [0.590, 0.917], sens 0.667, spec 0.923, AUC 0.841 [0.663, 0.972] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+      mean_logodds      acc 0.857 [0.673, 0.960], sens 0.733, spec 1.000, AUC 0.892 [0.740, 0.989] (n 28: 13 HC / 15 PD, floor 0.536)  [not a selection-free estimate]
+  HandPD fusion (meander + spiral, mean subject log-odds per repeat):
+      SELECTED          acc 0.924 [0.849, 0.969], sens 0.986, spec 0.667, AUC 0.914 [0.810, 0.986] (n 92: 18 HC / 74 PD, floor 0.804)
+      effnetv2b0        acc 0.913 [0.836, 0.962], sens 0.986, spec 0.611, AUC 0.914 [0.813, 0.988] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      effnetv2s         acc 0.924 [0.849, 0.969], sens 0.986, spec 0.667, AUC 0.902 [0.806, 0.982] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      convnext_t        acc 0.924 [0.849, 0.969], sens 0.986, spec 0.667, AUC 0.933 [0.838, 0.991] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+      mean_logodds      acc 0.924 [0.849, 0.969], sens 0.986, spec 0.667, AUC 0.916 [0.819, 0.988] (n 92: 18 HC / 74 PD, floor 0.804)  [not a selection-free estimate]
+  Reference, Round 6 H3 model A (B0) on the same strokes-only input, threshold 0.5:
+      HandPD meander: acc 0.913 [0.836, 0.962], sens 0.973, spec 0.667, AUC 0.904 [0.799, 0.982] (n 92: 18 HC / 74 PD, floor 0.804)
+      HandPD spiral: acc 0.891 [0.809, 0.947], sens 0.946, spec 0.667, AUC 0.882 [0.770, 0.971] (n 92: 18 HC / 74 PD, floor 0.804)
+      Zham spiral: acc 0.714 [0.513, 0.868], sens 0.600, spec 0.846, AUC 0.836 [0.662, 0.961] (n 28: 13 HC / 15 PD, floor 0.536)
+      Zham wave: acc 0.893 [0.718, 0.977], sens 0.800, spec 1.000, AUC 0.897 [0.740, 1.000] (n 28: 13 HC / 15 PD, floor 0.536)
+      HandPD fusion: acc 0.913 [0.836, 0.962], sens 0.986, spec 0.611, AUC 0.914 [0.813, 0.988] (n 92: 18 HC / 74 PD, floor 0.804)
+
+FIGURE: results_cv/fig_r7_strokes_only_v2.png

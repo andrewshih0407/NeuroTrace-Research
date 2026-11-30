@@ -1,0 +1,50 @@
+NeuroTrace Round 8 - PART V8 (voice) summary
+============================================================
+
+PROVENANCE
+Rules fixed before running: see the docstring of scripts/r8_voice.py (written before any Round 8
+number). Primary = recording-mean wav2vec2-base layer-6 embedding + LR (C by inner GroupKFold(3)).
+Disclosure: this primary was chosen after Round 7 on the same persons and folds, so it is not
+independent of earlier rounds; only external data can remove that. No earlier file was overwritten.
+Run on 2026-11-30.
+
+[fourclass_vowels] 423 recordings, 83 persons
+    PRIMARY_w2v_mid_lr     acc 0.506 [0.394, 0.618] (42/83), floor 0.265, bal acc 0.510, AUC 0.708 [0.632, 0.778]
+    S1_egemaps_lr          acc 0.518 [0.406, 0.629] (43/83), floor 0.265, bal acc 0.514, AUC 0.793 [0.723, 0.857]  [secondary; not a selection-free estimate]
+    S2_VE_lr               acc 0.518 [0.406, 0.629] (43/83), floor 0.265, bal acc 0.521, AUC 0.785 [0.716, 0.847]  [secondary; not a selection-free estimate]
+    S3_mean_logodds        acc 0.554 [0.441, 0.663] (46/83), floor 0.265, bal acc 0.554, AUC 0.769 [0.697, 0.835]  [secondary; not a selection-free estimate]
+    McNemar PRIMARY vs_round7_selected: {'reference_only_correct': 13, 'other_only_correct': 11, 'p_exact_two_sided': 0.8388197422027588}
+    McNemar PRIMARY vs_round6_unsegmented_VA: {'reference_only_correct': 12, 'other_only_correct': 21, 'p_exact_two_sided': 0.16275565745308995}
+    persons in Round 6 but absent here (no full window): 0
+[ahh_pd_vs_hc] 81 recordings, 81 persons
+    PRIMARY_w2v_mid_lr     acc 0.716 [0.605, 0.811] (58/81), floor 0.506, sens 0.775, spec 0.659, AUC 0.779 [0.669, 0.873]
+    S1_egemaps_lr          acc 0.556 [0.441, 0.666] (45/81), floor 0.506, sens 0.500, spec 0.610, AUC 0.539 [0.410, 0.672]  [secondary; not a selection-free estimate]
+    S2_VE_lr               acc 0.593 [0.478, 0.701] (48/81), floor 0.506, sens 0.550, spec 0.634, AUC 0.584 [0.452, 0.711]  [secondary; not a selection-free estimate]
+    S3_mean_logodds        acc 0.667 [0.553, 0.768] (54/81), floor 0.506, sens 0.725, spec 0.610, AUC 0.751 [0.646, 0.851]  [secondary; not a selection-free estimate]
+    McNemar PRIMARY vs_round7_selected: {'reference_only_correct': 16, 'other_only_correct': 4, 'p_exact_two_sided': 0.01181793212890625}
+    McNemar PRIMARY vs_round6_unsegmented_VA: {'reference_only_correct': 13, 'other_only_correct': 11, 'p_exact_two_sided': 0.8388197422027588}
+    persons in Round 6 but absent here (no full window): 0
+[vowels_pd_vs_hc] 214 recordings, 44 persons
+    PRIMARY_w2v_mid_lr     acc 0.523 [0.367, 0.675] (23/44), floor 0.500, sens 0.545, spec 0.500, AUC 0.440 [0.271, 0.625]
+    S1_egemaps_lr          acc 0.750 [0.597, 0.868] (33/44), floor 0.500, sens 0.864, spec 0.636, AUC 0.756 [0.602, 0.897]  [secondary; not a selection-free estimate]
+    S2_VE_lr               acc 0.705 [0.548, 0.832] (31/44), floor 0.500, sens 0.773, spec 0.636, AUC 0.678 [0.503, 0.830]  [secondary; not a selection-free estimate]
+    S3_mean_logodds        acc 0.636 [0.478, 0.776] (28/44), floor 0.500, sens 0.727, spec 0.545, AUC 0.607 [0.429, 0.775]  [secondary; not a selection-free estimate]
+    McNemar PRIMARY vs_round7_selected: {'reference_only_correct': 5, 'other_only_correct': 7, 'p_exact_two_sided': 0.7744140625}
+    McNemar PRIMARY vs_round6_unsegmented_VA: {'reference_only_correct': 3, 'other_only_correct': 11, 'p_exact_two_sided': 0.057373046875}
+    persons in Round 6 but absent here (no full window): 0
+[text_pd_vs_hc] 73 recordings, 37 persons
+    PRIMARY_w2v_mid_lr     acc 0.892 [0.746, 0.970] (33/37), floor 0.568, sens 0.750, spec 1.000, AUC 0.946 [0.866, 1.000]
+    S1_egemaps_lr          acc 0.811 [0.648, 0.920] (30/37), floor 0.568, sens 0.688, spec 0.905, AUC 0.842 [0.682, 0.974]  [secondary; not a selection-free estimate]
+    S2_VE_lr               acc 0.811 [0.648, 0.920] (30/37), floor 0.568, sens 0.688, spec 0.905, AUC 0.851 [0.703, 0.966]  [secondary; not a selection-free estimate]
+    S3_mean_logodds        acc 0.892 [0.746, 0.970] (33/37), floor 0.568, sens 0.750, spec 1.000, AUC 0.911 [0.797, 1.000]  [secondary; not a selection-free estimate]
+    McNemar PRIMARY vs_round7_selected: {'reference_only_correct': 0, 'other_only_correct': 0, 'p_exact_two_sided': 1.0}
+    McNemar PRIMARY vs_round6_unsegmented_VA: {'reference_only_correct': 4, 'other_only_correct': 0, 'p_exact_two_sided': 0.125}
+    persons in Round 6 but absent here (no full window): 0
+[dialogue_pd_vs_hc] 36 recordings, 36 persons
+    PRIMARY_w2v_mid_lr     acc 0.778 [0.608, 0.899] (28/36), floor 0.583, sens 0.600, spec 0.905, AUC 0.851 [0.688, 0.981]
+    S1_egemaps_lr          acc 0.583 [0.408, 0.745] (21/36), floor 0.583, sens 0.467, spec 0.667, AUC 0.613 [0.424, 0.800]  [secondary; not a selection-free estimate]
+    S2_VE_lr               acc 0.639 [0.462, 0.792] (23/36), floor 0.583, sens 0.467, spec 0.762, AUC 0.651 [0.467, 0.831]  [secondary; not a selection-free estimate]
+    S3_mean_logodds        acc 0.778 [0.608, 0.899] (28/36), floor 0.583, sens 0.667, spec 0.857, AUC 0.810 [0.638, 0.959]  [secondary; not a selection-free estimate]
+
+WITHIN-PERSON FUSION (secondary): ReadText + SpontaneousDialogue, PRIMARY, mean person log-odds
+  persons in both 36: fused acc 0.833 [0.672, 0.936] (30/36), floor 0.583, sens 0.667, spec 0.952, AUC 0.902 [0.773, 1.000]

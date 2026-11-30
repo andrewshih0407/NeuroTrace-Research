@@ -1,0 +1,145 @@
+NeuroTrace Round 6 - PART H (handwriting) summary
+============================================================
+
+PROVENANCE
+This analysis plan (CLAUDE_CODE_PROMPT_ROUND6.md, PART H, H1-H5) was fixed before running. No rule,
+threshold, feature, fold or metric was changed after seeing results. Every number is reported, including
+results that are worse than earlier rounds. No earlier result file was overwritten (new files only;
+round-6 caches go to results_cv/_round6_partial and data/round6_variants).
+Round-5 reference substitution: round5_summary.txt, round5_metrics.json and the fig_r5_* figures are not on
+this laptop (Round 5 finished on a second machine). results_cv/_round5_partial/analysis1.json was used as
+the Round-5 reproduction reference for H3 instead.
+Model A: frozen Keras EfficientNetV2-B0 + logistic C=1 balanced, threshold 0.5, StratifiedGroupKFold(5) x 3
+(seeds 42-44), sklearn 1.8.0. TensorFlow sees no GPU on native Windows, so all Keras work ran on CPU; the
+NVIDIA GPU was not needed (model A, its caches and Grad-CAM are Keras-only, and switching to torch would
+break exact reproduction).
+Pre-stated choices where the plan was silent (written in r6_common.py before running):
+  H1  NewHandPD = its meander and spiral images (circles are not a task in this project); pHash 64-bit.
+  H2  dark = Otsu-dark OR HandPD blue pen (B - R > 30), dilated 20 px; fill = per-channel image median.
+  H3  external primary set = round-4 SHA-1-deduplicated NewHandPD; also reported without NewHandPD
+      subjects that H1 flags as near-duplicates of HandPD images.
+  H4  Grad-CAM 14x14 and 28x28 only (no Integrated Gradients); ink mask on strokes-only input = Otsu-dark
+      dilated 2 px; four image cohorts (fusion has no images).
+Execution order: the H3 reproduction gate was run first so an abort would stop everything early.
+Schedule: the plan's results deadline was 2026-11-27; this run was done on 2026-11-28.
+
+H1 NEAR-DUPLICATE AUDIT (pHash 64-bit, Hamming <= 6)
+  Images hashed: 1468 {'meander': 368, 'handpd_spiral': 368, 'spiral': 102, 'wave': 102, 'newhandpd_meander': 264, 'newhandpd_spiral': 264}
+  Flagged pairs: 20742; by cohort pair {'meander|meander': 4403, 'meander|newhandpd_meander': 8490, 'handpd_spiral|handpd_spiral': 827, 'handpd_spiral|newhandpd_spiral': 1891, 'newhandpd_meander|newhandpd_meander': 4003, 'newhandpd_spiral|newhandpd_spiral': 1128}
+  Hamming histogram of flagged pairs: {'6': 16622, '4': 3448, '2': 330, '0': 342}
+  Flagged pairs with DIFFERENT person IDs: 20493; with different labels: 9243. Full list: results_cv/round6_h1_flagged_pairs.csv
+  Zham spiral and Zham wave: 0 flagged pairs of any kind.
+  Interpretation: HandPD sheets share a printed template, which dominates the low-frequency pHash, so
+  drawings by different people fall within Hamming 6 of each other. Most flagged HandPD pairs are template
+  similarity, not copies. The plan's rule was still applied as written.
+  Exact pHash matches (Hamming 0) across person IDs: 341:
+    handpd_spiral | newhandpd_spiral: 144 pairs
+    meander | newhandpd_meander: 144 pairs
+    newhandpd_meander | newhandpd_meander: 28 pairs
+    newhandpd_spiral | newhandpd_spiral: 25 pairs
+    inside NewHandPD, different patient IDs with identical-hash drawings (first 10): mea1-P1.jpg=mea1-P25.jpg; mea1-P1.jpg=mea1-P4.jpg; mea1-P13.jpg=mea1-P15.jpg; mea1-P14.jpg=mea1-P16.jpg; mea1-P2.jpg=mea1-P26.jpg; mea1-P25.jpg=mea1-P4.jpg; mea1-P27.jpg=mea1-P9.jpg; mea2-P1.jpg=mea2-P25.jpg; mea2-P1.jpg=mea2-P4.jpg; mea2-P13.jpg=mea2-P15.jpg
+  Union-find merged 3 groups, sizes [153, 2, 2].
+  Model A on the merged grouping (original images) beside the original grouping:
+    HandPD meander: persons 92 -> 4 groups (largest 356 images); merged: not computable -- This solver needs samples of at least 2 classes in the data, but the d
+    HandPD spiral: persons 92 -> 4 groups (largest 356 images); merged: not computable -- This solver needs samples of at least 2 classes in the data, but the d
+    Zham spiral: persons 28 -> 28 groups (largest 15 images); merged: acc 0.821 [0.631, 0.939], sens 0.733, spec 0.923, AUC 0.918 [0.792, 0.995] (n 28: 13 HC / 15 PD, floor 0.536)
+    Zham wave: persons 28 -> 28 groups (largest 15 images); merged: acc 0.857 [0.673, 0.960], sens 0.733, spec 1.000, AUC 0.923 [0.805, 0.995] (n 28: 13 HC / 15 PD, floor 0.536)
+    HandPD fusion: merged: not computable: a HandPD merged grouping could not be cross-validated
+
+H2 BACKGROUND-ONLY TEST (pre-stated: AUC >= 0.75 confound confirmed; < 0.65 no evidence; else inconclusive)
+  HandPD meander: background-only acc 0.880 [0.796, 0.939], sens 0.959, spec 0.556, AUC 0.873 [0.751, 0.969] (n 92: 18 HC / 74 PD, floor 0.804)
+      -> ACQUISITION CONFOUND CONFIRMED; original AUC 0.925; McNemar vs original: 5 vs 8, p = 0.5811
+  HandPD spiral: background-only acc 0.859 [0.770, 0.923], sens 0.959, spec 0.444, AUC 0.884 [0.806, 0.944] (n 92: 18 HC / 74 PD, floor 0.804)
+      -> ACQUISITION CONFOUND CONFIRMED; original AUC 0.962; McNemar vs original: 2 vs 10, p = 0.0386
+  Zham spiral: background-only acc 0.679 [0.476, 0.841], sens 0.733, spec 0.615, AUC 0.713 [0.500, 0.898] (n 28: 13 HC / 15 PD, floor 0.536)
+      -> INCONCLUSIVE; original AUC 0.918; McNemar vs original: 1 vs 5, p = 0.2188
+  Zham wave: background-only acc 0.750 [0.551, 0.893], sens 0.733, spec 0.769, AUC 0.800 [0.606, 0.968] (n 28: 13 HC / 15 PD, floor 0.536)
+      -> ACQUISITION CONFOUND CONFIRMED; original AUC 0.923; McNemar vs original: 2 vs 5, p = 0.4531
+  HandPD fusion: background-only acc 0.880 [0.796, 0.939], sens 0.986, spec 0.444, AUC 0.917 [0.829, 0.984] (n 92: 18 HC / 74 PD, floor 0.804)
+      -> ACQUISITION CONFOUND CONFIRMED; original AUC 0.952; McNemar vs original: 1 vs 8, p = 0.0391
+  Caveat: the plan's input keeps the far background and fills the rest with the median colour, so the
+  flat region traces the drawing's 20-px-dilated outline against textured paper. The model can therefore
+  still see coarse drawing size/position; a high AUC is consistent with an acquisition confound but does
+  not by itself rule out that coarse shape cue.
+  Per-class acquisition table (mean far-background RGB | distinct sizes, top sizes | DPI | format | far-bg fraction):
+    HandPD meander/healthy n=72: RGB [234.8, 238.9, 250.9] | 70 sizes {'548x522': 2, '580x576': 2, '564x520': 1, '546x538': 1, '560x528': 1} | {'(600.0, 600.0)': 72} | {'JPEG': 72} | 0.47 (no far bg: 0)
+    HandPD meander/pd n=296: RGB [233.9, 238.2, 250.6] | 280 sizes {'576x554': 3, '568x552': 3, '588x574': 2, '576x552': 2, '576x540': 2} | {'(72.0, 72.0)': 4, '(600.0, 600.0)': 292} | {'JPEG': 296} | 0.47 (no far bg: 0)
+    HandPD spiral/healthy n=72: RGB [232.9, 237.0, 250.5] | 69 sizes {'664x674': 2, '688x666': 2, '680x658': 2, '672x666': 1, '676x672': 1} | {'(600.0, 600.0)': 72} | {'JPEG': 72} | 0.46 (no far bg: 0)
+    HandPD spiral/pd n=296: RGB [232.2, 236.6, 250.2] | 255 sizes {'684x686': 3, '688x676': 3, '684x664': 3, '698x692': 3, '704x680': 3} | {'(72.0, 72.0)': 4, '(600.0, 600.0)': 292} | {'JPEG': 296} | 0.46 (no far bg: 0)
+    Zham spiral/healthy n=51: RGB [236.5, 236.5, 236.5] | 3 sizes {'256x256': 48, '253x254': 2, '260x251': 1} | {'none': 51} | {'PNG': 51} | 0.16 (no far bg: 0)
+    Zham spiral/pd n=51: RGB [236.5, 236.5, 236.5] | 1 sizes {'256x256': 51} | {'none': 51} | {'PNG': 51} | 0.15 (no far bg: 0)
+    Zham wave/healthy n=51: RGB [237.2, 237.2, 237.2] | 31 sizes {'512x305': 4, '512x242': 4, '512x225': 3, '512x221': 3, '512x168': 2} | {'none': 51} | {'PNG': 51} | 0.28 (no far bg: 0)
+    Zham wave/pd n=51: RGB [236.8, 236.8, 236.8] | 43 sizes {'512x251': 4, '512x231': 2, '512x264': 2, '512x317': 2, '512x263': 2} | {'none': 51} | {'PNG': 51} | 0.28 (no far bg: 0)
+
+H3 STROKES-ONLY AS THE CONFOUND-ROBUST INPUT
+  Round-5 reproduction gate: original and strokes-only arms of all five cohorts reproduce
+  results_cv/_round5_partial/analysis1.json exactly (n, confusion, accuracy + CI, sens, spec, AUC + CI).
+  HandPD meander:
+      original     acc 0.913 [0.836, 0.962], sens 0.946, spec 0.778, AUC 0.925 [0.816, 0.995] (n 92: 18 HC / 74 PD, floor 0.804)
+      strokes-only acc 0.913 [0.836, 0.962], sens 0.973, spec 0.667, AUC 0.904 [0.799, 0.982] (n 92: 18 HC / 74 PD, floor 0.804); McNemar vs original: 4 vs 4, p = 1.0000
+  HandPD spiral:
+      original     acc 0.946 [0.878, 0.982], sens 0.986, spec 0.778, AUC 0.962 [0.905, 1.000] (n 92: 18 HC / 74 PD, floor 0.804)
+      strokes-only acc 0.891 [0.809, 0.947], sens 0.946, spec 0.667, AUC 0.882 [0.770, 0.971] (n 92: 18 HC / 74 PD, floor 0.804); McNemar vs original: 1 vs 6, p = 0.1250
+  Zham spiral:
+      original     acc 0.821 [0.631, 0.939], sens 0.733, spec 0.923, AUC 0.918 [0.792, 0.995] (n 28: 13 HC / 15 PD, floor 0.536)
+      strokes-only acc 0.714 [0.513, 0.868], sens 0.600, spec 0.846, AUC 0.836 [0.662, 0.961] (n 28: 13 HC / 15 PD, floor 0.536); McNemar vs original: 0 vs 3, p = 0.2500
+  Zham wave:
+      original     acc 0.857 [0.673, 0.960], sens 0.733, spec 1.000, AUC 0.923 [0.805, 0.995] (n 28: 13 HC / 15 PD, floor 0.536)
+      strokes-only acc 0.893 [0.718, 0.977], sens 0.800, spec 1.000, AUC 0.897 [0.740, 1.000] (n 28: 13 HC / 15 PD, floor 0.536); McNemar vs original: 1 vs 0, p = 1.0000
+  HandPD fusion:
+      original     acc 0.957 [0.892, 0.988], sens 1.000, spec 0.778, AUC 0.952 [0.877, 1.000] (n 92: 18 HC / 74 PD, floor 0.804)
+      strokes-only acc 0.913 [0.836, 0.962], sens 0.986, spec 0.611, AUC 0.914 [0.813, 0.988] (n 92: 18 HC / 74 PD, floor 0.804); McNemar vs original: 0 vs 4, p = 0.1250
+  External check: model A trained once on all 92 HandPD subjects, scored once on deduplicated NewHandPD.
+    NewHandPD after SHA-1 dedupe: meander {'subjects_in_download': 66, 'subjects_removed_as_duplicates': 36, 'subjects_kept': 30, 'images_in_download': 264}, spiral {'subjects_in_download': 66, 'subjects_removed_as_duplicates': 36, 'subjects_kept': 30, 'images_in_download': 264}
+    strokes-only mask QC on NewHandPD: meander: 120 images, empty 1, >60% 0, mean coverage 0.076; spiral: 120 images, empty 0, >60% 0, mean coverage 0.068
+    original-arm external A reproduces round 4: {'meander': True, 'spiral': True, 'fusion': True}
+    [meander]
+      original     acc 0.933 [0.779, 0.992], sens 1.000, spec 0.929, AUC 0.982 [0.914, 1.000] (n 30: 28 HC / 2 PD, floor 0.933)
+                   by scan style: handpd_style spec 0.714 (5/7) [0.290, 0.963], white_paper spec 1.000 (21/21) [0.839, 1.000]
+      strokes_only acc 0.233 [0.099, 0.423], sens 1.000, spec 0.179, AUC 0.393 [0.214, 0.577] (n 30: 28 HC / 2 PD, floor 0.933)
+                   by scan style: handpd_style spec 0.714 (5/7) [0.290, 0.963], white_paper spec 0.000 (0/21) [0.000, 0.161]
+    [spiral]
+      original     acc 0.933 [0.779, 0.992], sens 1.000, spec 0.929, AUC 0.929 [0.821, 1.000] (n 30: 28 HC / 2 PD, floor 0.933)
+                   by scan style: handpd_style spec 0.857 (6/7) [0.421, 0.996], white_paper spec 0.952 (20/21) [0.762, 0.999]
+      strokes_only acc 0.233 [0.099, 0.423], sens 1.000, spec 0.179, AUC 0.232 [0.071, 0.414] (n 30: 28 HC / 2 PD, floor 0.933)
+                   by scan style: handpd_style spec 0.714 (5/7) [0.290, 0.963], white_paper spec 0.000 (0/21) [0.000, 0.161]
+    [fusion]
+      original     acc 0.967 [0.828, 0.999], sens 1.000, spec 0.964, AUC 0.982 [0.914, 1.000] (n 30: 28 HC / 2 PD, floor 0.933)
+                   by scan style: handpd_style spec 0.857 (6/7) [0.421, 0.996], white_paper spec 1.000 (21/21) [0.839, 1.000]
+      strokes_only acc 0.233 [0.099, 0.423], sens 1.000, spec 0.179, AUC 0.232 [0.089, 0.393] (n 30: 28 HC / 2 PD, floor 0.933)
+                   by scan style: handpd_style spec 0.714 (5/7) [0.290, 0.963], white_paper spec 0.000 (0/21) [0.000, 0.161]
+    POST HOC check (not pre-registered), mean black-pixel fraction of strokes-only inputs:
+      meander: HandPD training 0.144; NewHandPD HandPD-style 0.148 (36 images); white-paper 0.045 (84 images)
+      spiral: HandPD training 0.140; NewHandPD HandPD-style 0.144 (36 images); white-paper 0.036 (84 images)
+      On white-paper scans the pen is not blue enough for the round-5 rule (B - R > 30), so the mask keeps
+      only fragments of the drawing (visually confirmed). The strokes-only external result on white-paper
+      scans is therefore a mask-transfer failure, not a test of the handwriting model. The HandPD-style
+      subset is the only valid strokes-only external read, and it has 7 healthy and 2 PD subjects.
+    Note: the external set has 28 healthy and only 2 PD subjects, so every external AUC rests on 2 positives.
+    H1 flagged 66 NewHandPD subject IDs as near-duplicates of some HandPD image (template-driven; see H1); the 'excluding' rows drop the kept ones among them, or are absent when one class would remain.
+
+H4 ATTRIBUTION ON THE STROKES-ONLY MODEL (Grad-CAM; localisation = on-ink share minus ink coverage;
+   deletion = area between random-deletion and attributed-deletion curves, positive = attributed pixels matter more)
+  HandPD meander: 368 images / 92 subjects, mean ink coverage 0.253
+      b_gradcam_14x14: on-ink 0.229, minus coverage -0.025 [-0.042, -0.007], Wilcoxon p 1.4e-06, 31% of images above; deletion ABC -0.0054 [-0.031, 0.021]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.84, 0.728, 0.724, 0.731, 0.745], random [0.84, 0.706, 0.702, 0.719, 0.736]
+      c_gradcam_28x28: on-ink 0.280, minus coverage +0.026 [0.013, 0.039], Wilcoxon p 3.8e-08, 67% of images above; deletion ABC -0.0202 [-0.048, 0.008]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.84, 0.752, 0.766, 0.776, 0.783], random [0.84, 0.706, 0.702, 0.719, 0.736]
+  HandPD spiral: 368 images / 92 subjects, mean ink coverage 0.271
+      b_gradcam_14x14: on-ink 0.295, minus coverage +0.024 [0.016, 0.034], Wilcoxon p 4.3e-15, 67% of images above; deletion ABC -0.0057 [-0.034, 0.025]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.85, 0.775, 0.739, 0.738, 0.75], random [0.85, 0.716, 0.702, 0.735, 0.755]
+      c_gradcam_28x28: on-ink 0.267, minus coverage -0.004 [-0.023, 0.013], Wilcoxon p 0.18, 52% of images above; deletion ABC -0.0185 [-0.051, 0.014]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.85, 0.769, 0.77, 0.777, 0.798], random [0.85, 0.716, 0.702, 0.735, 0.755]
+  Zham spiral: 102 images / 28 subjects, mean ink coverage 0.297
+      b_gradcam_14x14: on-ink 0.313, minus coverage +0.016 [-0.002, 0.037], Wilcoxon p 0.0087, 61% of images above; deletion ABC +0.0798 [0.049, 0.111]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.75, 0.658, 0.576, 0.46, 0.349], random [0.75, 0.737, 0.724, 0.681, 0.665]
+      c_gradcam_28x28: on-ink 0.310, minus coverage +0.013 [-0.052, 0.081], Wilcoxon p 0.13, 50% of images above; deletion ABC +0.0216 [-0.010, 0.054]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.75, 0.709, 0.7, 0.625, 0.566], random [0.75, 0.737, 0.724, 0.681, 0.665]
+  Zham wave: 102 images / 28 subjects, mean ink coverage 0.305
+      b_gradcam_14x14: on-ink 0.314, minus coverage +0.009 [-0.002, 0.021], Wilcoxon p 0.14, 57% of images above; deletion ABC +0.0426 [-0.056, 0.137]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.817, 0.726, 0.617, 0.529, 0.512], random [0.817, 0.759, 0.72, 0.661, 0.646]
+      c_gradcam_28x28: on-ink 0.321, minus coverage +0.016 [-0.026, 0.060], Wilcoxon p 0.18, 53% of images above; deletion ABC -0.0315 [-0.103, 0.037]
+          mean P(true) curve at 0/5/10/20/40%: attributed [0.817, 0.788, 0.782, 0.773, 0.732], random [0.817, 0.759, 0.72, 0.661, 0.646]
+  Integrated Gradients was not computed (the plan disallows a white baseline as evidence).
+
+H5 FIGURES: results_cv/fig_r6_background.png, fig_r6_strokes_only_results.png, fig_r6_cam_strokes_only.png

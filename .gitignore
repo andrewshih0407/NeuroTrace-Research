@@ -1,0 +1,27 @@
+# data and caches are never committed
+data/
+checkpoints/
+results_cv/_*/
+**/__pycache__/
+*.pyc
+.venv*/
+venv/
+env/
+*.npz
+*.npy
+*.wav
+*.mp3
+*.flac
+*.zip
+*.h5
+*.keras
+*.joblib
+*.pkl
+# images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tif
+*.tiff

@@ -1,0 +1,176 @@
+ROUND 4: HandPD SPIRALS, MEANDER+SPIRAL FUSION, NewHandPD EXTERNAL TEST
+==============================================================================
+
+PROVENANCE -- READ THIS FIRST
+  The analysis plan (CLAUDE_CODE_PROMPT_ROUND4.md) was fixed before any new
+  data was scored: models A and B, the CV design, the fusion rule, the
+  external-test protocol and the reported metrics were all specified in
+  advance, and no model, threshold or setting was changed after scoring.
+
+  One deviation, decided after a data-quality audit and BEFORE any model was
+  scored on the new data (approved by the user):
+    NewHandPD is not independent of HandPD. Of the 66 people in the download,
+    36 are byte-identical (SHA-1) copies of HandPD subjects -- 7 healthy, 29
+    PD -- and several PD 'subjects' are copies of each other (P1=P4=P25,
+    P2=P26, P13=P15, P14=P16); P9 combines one HandPD person's spirals with
+    another's meanders. The dataset's own CSV is also inconsistent (patient
+    ID 005 is listed as both healthy H20 and PD P25; 023 as H38 and P3).
+    The plan's SHA-1 dedupe rule, applied across HandPD and NewHandPD
+    together, removes every copied subject. The external test set is what
+    remains: subjects the models never saw.
+  Additional reporting fixed at the same time (before scoring):
+    - specificity split by scan style. 21 of the remaining healthy subjects
+      were scanned on white paper with a grey pen; every HandPD image, and
+      both remaining PD subjects, are blue-tinted with a blue pen. Scan style
+      is therefore confounded with label in the external set. Style is
+      assigned from mean background colour alone (no labels, no models).
+    - all proportion CIs are Clopper-Pearson (exact); AUC CIs are percentile
+      bootstrap over subjects (2000 draws).
+  Known limitation, also stated before scoring: with only 2 PD subjects left,
+  external sensitivity and AUC are effectively uninformative. Specificity on
+  28 healthy subjects is the only external number with usable precision.
+  NewHandPD healthy subjects are also younger (CSV mean age 44, range 14-79,
+  vs 58 for PD).
+
+COMPUTE
+  torch backbones effnetv2s, convnext_t, resnet50, dinov2_vitb, clip_vitb on cuda (NVIDIA GeForce RTX 5060 Laptop GPU)
+  keras backbones effnetv2b0, resnet50v2 on CPU (TensorFlow >2.10 has no native-Windows GPU support)
+  versions: python 3.11.9, sklearn 1.8.0, numpy 2.4.3, scipy 1.17.1, torch 2.11.0+cu128, tensorflow 2.21.0
+  GPU vs CPU changes torch features only by round-off (checked against the
+  round-3 CPU caches: min cosine similarity 0.99998; Keras features identical).
+
+ENVIRONMENT NOTE
+  A first run used scikit-learn 1.5.2 (this machine's default) and FAILED the
+  built-in check that meander reproduces round 3. Cause: StratifiedGroupKFold
+  assigns shuffled folds differently before sklearn 1.8; with identical
+  features, 1.8.0 reproduces round 3's per-repeat AUCs exactly. This run uses
+  1.8.0. Nothing else changed. The 1.5.2 output is kept as
+  round4_*_sklearn152_superseded.* and both are reported, because the gap
+  between them is a direct measure of fold-assignment variance.
+
+MODELS (unchanged code)
+  A  baseline_b0          frozen EfficientNetV2-B0 + logistic C=1, threshold 0.5
+  B  ens_backbone_tuned   7 frozen backbones, log-odds averaged, Youden threshold
+                          fitted on inner training folds only
+
+ANALYSIS 1 -- HandPD spiral alone, subject-grouped 5-fold x3
+
+[HandPD spiral]  n=92 subjects (18 healthy / 74 PD), majority-class floor 80.4%
+
+  A baseline_b0
+    accuracy     94.6% (87.8-98.2)   [87/92]  vs floor +14.1 pp
+    sensitivity  98.6% (92.7-100.0)   [73/74]
+    specificity  77.8% (52.4-93.6)   [14/18]
+    AUC 0.962 (0.905-1.000)    TN=14 FP=4 FN=1 TP=73
+  B ens_backbone_tuned
+    accuracy     94.6% (87.8-98.2)   [87/92]  vs floor +14.1 pp
+    sensitivity  97.3% (90.6-99.7)   [72/74]
+    specificity  83.3% (58.6-96.4)   [15/18]
+    AUC 0.955 (0.878-0.999)    TN=15 FP=3 FN=2 TP=72
+    fitted thresholds: median 0.744, range 0.284-0.919
+  McNemar B vs A: b=1 (B right, A wrong) c=1 (A right, B wrong) p=1.000 [exact binomial]
+
+REFERENCE -- HandPD meander re-run in this script (must equal round 3)
+
+[HandPD meander]  n=92 subjects (18 healthy / 74 PD), majority-class floor 80.4%
+
+  A baseline_b0
+    accuracy     91.3% (83.6-96.2)   [84/92]  vs floor +10.9 pp
+    sensitivity  94.6% (86.7-98.5)   [70/74]
+    specificity  77.8% (52.4-93.6)   [14/18]
+    AUC 0.925 (0.816-0.995)    TN=14 FP=4 FN=4 TP=70
+  B ens_backbone_tuned
+    accuracy     93.5% (86.3-97.6)   [86/92]  vs floor +13.0 pp
+    sensitivity  95.9% (88.6-99.2)   [71/74]
+    specificity  83.3% (58.6-96.4)   [15/18]
+    AUC 0.944 (0.851-0.998)    TN=15 FP=3 FN=3 TP=71
+    fitted thresholds: median 0.729, range 0.416-0.944
+  McNemar B vs A: b=3 (B right, A wrong) c=1 (A right, B wrong) p=0.625 [exact binomial]
+
+  reproduces results_cv/ensemble_meander.json: True
+
+ANALYSIS 2 -- HandPD subject-level fusion (mean of meander and spiral log-odds,
+  both out-of-fold from identical outer folds; B's threshold fitted on fused
+  inner-fold scores)
+
+[HandPD meander+spiral fusion]  n=92 subjects (18 healthy / 74 PD), majority-class floor 80.4%
+
+  A baseline_b0
+    accuracy     95.7% (89.2-98.8)   [88/92]  vs floor +15.2 pp
+    sensitivity 100.0% (95.1-100.0)   [74/74]
+    specificity  77.8% (52.4-93.6)   [14/18]
+    AUC 0.952 (0.877-1.000)    TN=14 FP=4 FN=0 TP=74
+  B ens_backbone_tuned
+    accuracy     95.7% (89.2-98.8)   [88/92]  vs floor +15.2 pp
+    sensitivity  97.3% (90.6-99.7)   [72/74]
+    specificity  88.9% (65.3-98.6)   [16/18]
+    AUC 0.953 (0.870-1.000)    TN=16 FP=2 FN=2 TP=72
+    fitted thresholds: median 0.793, range 0.521-0.911
+  McNemar B vs A: b=2 (B right, A wrong) c=2 (A right, B wrong) p=1.000 [exact binomial]
+
+ANALYSIS 3 -- external test on deduplicated NewHandPD, trained on all 92 HandPD
+  NewHandPD download: 66 subjects; removed as copies of HandPD
+  or of each other: 36; scored: 30.
+  B thresholds fitted by inner CV on HandPD only: {'meander': [0.7479, 0.5928, 0.6308], 'spiral': [0.3798, 0.671, 0.6939], 'fusion': [0.51, 0.6003, 0.8069]}
+
+[NewHandPD meander]  n=30 subjects (28 healthy / 2 PD), majority-class floor 93.3%
+
+  A baseline_b0
+    accuracy     93.3% (77.9-99.2)   [28/30]  vs floor +0.0 pp
+    sensitivity 100.0% (15.8-100.0)   [2/2]
+    specificity  92.9% (76.5-99.1)   [26/28]
+    AUC 0.982 (0.914-1.000)    TN=26 FP=2 FN=0 TP=2
+  B ens_backbone_tuned
+    accuracy     93.3% (77.9-99.2)   [28/30]  vs floor +0.0 pp
+    sensitivity 100.0% (15.8-100.0)   [2/2]
+    specificity  92.9% (76.5-99.1)   [26/28]
+    AUC 0.982 (0.914-1.000)    TN=26 FP=2 FN=0 TP=2
+  McNemar B vs A: b=0 (B right, A wrong) c=0 (A right, B wrong) p=1.000 [none]
+
+  specificity by scan style (healthy subjects only):
+    handpd_style  model A:  71.4% (29.0-96.3) [5/7]
+    handpd_style  model B:  71.4% (29.0-96.3) [5/7]
+    white_paper   model A: 100.0% (83.9-100.0) [21/21]
+    white_paper   model B: 100.0% (83.9-100.0) [21/21]
+
+[NewHandPD spiral]  n=30 subjects (28 healthy / 2 PD), majority-class floor 93.3%
+
+  A baseline_b0
+    accuracy     93.3% (77.9-99.2)   [28/30]  vs floor +0.0 pp
+    sensitivity 100.0% (15.8-100.0)   [2/2]
+    specificity  92.9% (76.5-99.1)   [26/28]
+    AUC 0.929 (0.821-1.000)    TN=26 FP=2 FN=0 TP=2
+  B ens_backbone_tuned
+    accuracy     26.7% (12.3-45.9)   [8/30]  vs floor -66.7 pp
+    sensitivity 100.0% (15.8-100.0)   [2/2]
+    specificity  21.4% (8.3-41.0)   [6/28]
+    AUC 0.625 (0.138-1.000)    TN=6 FP=22 FN=0 TP=2
+  McNemar B vs A: b=0 (B right, A wrong) c=20 (A right, B wrong) p=0.000 [exact binomial]
+
+  specificity by scan style (healthy subjects only):
+    handpd_style  model A:  85.7% (42.1-99.6) [6/7]
+    handpd_style  model B:  85.7% (42.1-99.6) [6/7]
+    white_paper   model A:  95.2% (76.2-99.9) [20/21]
+    white_paper   model B:   0.0% (0.0-16.1) [0/21]
+
+[NewHandPD fusion]  n=30 subjects (28 healthy / 2 PD), majority-class floor 93.3%
+
+  A baseline_b0
+    accuracy     96.7% (82.8-99.9)   [29/30]  vs floor +3.3 pp
+    sensitivity 100.0% (15.8-100.0)   [2/2]
+    specificity  96.4% (81.7-99.9)   [27/28]
+    AUC 0.982 (0.914-1.000)    TN=27 FP=1 FN=0 TP=2
+  B ens_backbone_tuned
+    accuracy     40.0% (22.7-59.4)   [12/30]  vs floor -53.3 pp
+    sensitivity 100.0% (15.8-100.0)   [2/2]
+    specificity  35.7% (18.6-55.9)   [10/28]
+    AUC 0.911 (0.724-1.000)    TN=10 FP=18 FN=0 TP=2
+  McNemar B vs A: b=0 (B right, A wrong) c=17 (A right, B wrong) p=0.000 [exact binomial]
+
+  specificity by scan style (healthy subjects only):
+    handpd_style  model A:  85.7% (42.1-99.6) [6/7]
+    handpd_style  model B:  85.7% (42.1-99.6) [6/7]
+    white_paper   model A: 100.0% (83.9-100.0) [21/21]
+    white_paper   model B:  19.0% (5.4-41.9) [4/21]
+
+runtime 2.3 min

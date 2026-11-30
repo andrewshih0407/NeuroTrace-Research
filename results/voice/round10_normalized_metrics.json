@@ -1,0 +1,1938 @@
+{
+ "rules_sha256": "e3ef323cb1e424dba9d09d1af34542fd5b73497131f92b3879eb61966aac135f",
+ "G0": [
+  {
+   "file": "HC10a1.wav",
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "HC10a1_clean.wav",
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "HC10a2.wav",
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "AH_064F_7AB034C9-72E4-438B-A9B3-AD7FDA1596C5.wav",
+   "max_abs_diff": 0.0
+  },
+  {
+   "file": "ID00_hc_0_0_0.wav",
+   "max_abs_diff": 0.0
+  }
+ ],
+ "A1": {
+  "correct": "51/83",
+  "auc": 0.8022019566308303
+ },
+ "tasks": {
+  "fourclass_vowels": {
+   "recordings_total": 423,
+   "recordings_kept": 423,
+   "dropped_per_class": {
+    "HC": 0,
+    "MSA": 0,
+    "PD": 0,
+    "PSP": 0
+   },
+   "persons_excluded": [],
+   "N_svm": {
+    "person": {
+     "n_units": 83,
+     "units_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "n_persons": 83,
+     "persons_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "majority_floor": 0.26506024096385544,
+     "accuracy": 0.37349397590361444,
+     "accuracy_ci_clopper_pearson": [
+      0.2697126474776732,
+      0.48658440008843185
+     ],
+     "correct": "31/83",
+     "confusion_rows_true_cols_pred": [
+      [
+       8,
+       1,
+       10,
+       3
+      ],
+      [
+       1,
+       13,
+       5,
+       2
+      ],
+      [
+       9,
+       7,
+       5,
+       1
+      ],
+      [
+       3,
+       7,
+       3,
+       5
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "MSA",
+      "PD",
+      "PSP"
+     ],
+     "auc": 0.6802872563713389,
+     "auc_ci": [
+      0.5948904147507736,
+      0.7574206231154806
+     ],
+     "valid_draws": 2000,
+     "balanced_accuracy": 0.3719336219336219,
+     "macro_ovr_auc": 0.6802872563713389,
+     "per_class_recall": {
+      "HC": 0.36363636363636365,
+      "MSA": 0.6190476190476191,
+      "PD": 0.22727272727272727,
+      "PSP": 0.2777777777777778
+     },
+     "binomial_p_one_sided_vs_chance": 0.008503874611340011
+    },
+    "recording": {
+     "accuracy": 0.3900709219858156,
+     "correct": "165/423",
+     "auc": 0.6403674737884464,
+     "auc_ci": [
+      0.5759416245770201,
+      0.6989483648306852
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 26,
+     "other_only_correct": 6,
+     "p_exact_two_sided": 0.0005350527353584766
+    }
+   },
+   "N2_svm": {
+    "person": {
+     "n_units": 83,
+     "units_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "n_persons": 83,
+     "persons_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "majority_floor": 0.26506024096385544,
+     "accuracy": 0.37349397590361444,
+     "accuracy_ci_clopper_pearson": [
+      0.2697126474776732,
+      0.48658440008843185
+     ],
+     "correct": "31/83",
+     "confusion_rows_true_cols_pred": [
+      [
+       8,
+       3,
+       10,
+       1
+      ],
+      [
+       1,
+       12,
+       5,
+       3
+      ],
+      [
+       8,
+       4,
+       7,
+       3
+      ],
+      [
+       3,
+       6,
+       5,
+       4
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "MSA",
+      "PD",
+      "PSP"
+     ],
+     "auc": 0.6410120242880688,
+     "auc_ci": [
+      0.5579654729063754,
+      0.7164731730575918
+     ],
+     "valid_draws": 2000,
+     "balanced_accuracy": 0.3688672438672439,
+     "macro_ovr_auc": 0.6410120242880688,
+     "per_class_recall": {
+      "HC": 0.36363636363636365,
+      "MSA": 0.5714285714285714,
+      "PD": 0.3181818181818182,
+      "PSP": 0.2222222222222222
+     },
+     "binomial_p_one_sided_vs_chance": 0.008503874611340011
+    },
+    "recording": {
+     "accuracy": 0.37115839243498816,
+     "correct": "157/423",
+     "auc": 0.6066349955688433,
+     "auc_ci": [
+      0.5451895460306968,
+      0.6636892769689244
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 28,
+     "other_only_correct": 8,
+     "p_exact_two_sided": 0.0011932429624721408
+    }
+   },
+   "N_logreg": {
+    "person": {
+     "n_units": 83,
+     "units_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "n_persons": 83,
+     "persons_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "majority_floor": 0.26506024096385544,
+     "accuracy": 0.43373493975903615,
+     "accuracy_ci_clopper_pearson": [
+      0.32525878012463955,
+      0.5470797080206516
+     ],
+     "correct": "36/83",
+     "confusion_rows_true_cols_pred": [
+      [
+       10,
+       2,
+       8,
+       2
+      ],
+      [
+       0,
+       13,
+       6,
+       2
+      ],
+      [
+       5,
+       6,
+       9,
+       2
+      ],
+      [
+       4,
+       7,
+       3,
+       4
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "MSA",
+      "PD",
+      "PSP"
+     ],
+     "auc": 0.6885132127993048,
+     "auc_ci": [
+      0.6088096486116192,
+      0.765526845612154
+     ],
+     "valid_draws": 2000,
+     "balanced_accuracy": 0.4262265512265513,
+     "macro_ovr_auc": 0.6885132127993048,
+     "per_class_recall": {
+      "HC": 0.45454545454545453,
+      "MSA": 0.6190476190476191,
+      "PD": 0.4090909090909091,
+      "PSP": 0.2222222222222222
+     },
+     "binomial_p_one_sided_vs_chance": 0.00019778716279991214
+    },
+    "recording": {
+     "accuracy": 0.39952718676122934,
+     "correct": "169/423",
+     "auc": 0.6303868365163301,
+     "auc_ci": [
+      0.5730935498762526,
+      0.6855748147457992
+     ]
+    }
+   },
+   "N2_logreg": {
+    "person": {
+     "n_units": 83,
+     "units_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "n_persons": 83,
+     "persons_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "majority_floor": 0.26506024096385544,
+     "accuracy": 0.3855421686746988,
+     "accuracy_ci_clopper_pearson": [
+      0.2806916613027508,
+      0.49881182970277066
+     ],
+     "correct": "32/83",
+     "confusion_rows_true_cols_pred": [
+      [
+       8,
+       4,
+       7,
+       3
+      ],
+      [
+       1,
+       13,
+       5,
+       2
+      ],
+      [
+       8,
+       6,
+       6,
+       2
+      ],
+      [
+       4,
+       6,
+       3,
+       5
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "MSA",
+      "PD",
+      "PSP"
+     ],
+     "auc": 0.6616034649879177,
+     "auc_ci": [
+      0.5819271395483634,
+      0.7388858954691712
+     ],
+     "valid_draws": 2000,
+     "balanced_accuracy": 0.38329725829725825,
+     "macro_ovr_auc": 0.6616034649879177,
+     "per_class_recall": {
+      "HC": 0.36363636363636365,
+      "MSA": 0.6190476190476191,
+      "PD": 0.2727272727272727,
+      "PSP": 0.2777777777777778
+     },
+     "binomial_p_one_sided_vs_chance": 0.004394644230080044
+    },
+    "recording": {
+     "accuracy": 0.35933806146572106,
+     "correct": "152/423",
+     "auc": 0.6069378963555394,
+     "auc_ci": [
+      0.5502323688706715,
+      0.661852282215364
+     ]
+    }
+   },
+   "N2_conditions_only_svm": {
+    "person": {
+     "n_units": 83,
+     "units_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "n_persons": 83,
+     "persons_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "majority_floor": 0.26506024096385544,
+     "accuracy": 0.40963855421686746,
+     "accuracy_ci_clopper_pearson": [
+      0.3028470377729895,
+      0.5230723651221282
+     ],
+     "correct": "34/83",
+     "confusion_rows_true_cols_pred": [
+      [
+       1,
+       4,
+       14,
+       3
+      ],
+      [
+       1,
+       14,
+       6,
+       0
+      ],
+      [
+       2,
+       3,
+       17,
+       0
+      ],
+      [
+       0,
+       10,
+       6,
+       2
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "MSA",
+      "PD",
+      "PSP"
+     ],
+     "auc": 0.6848190692320781,
+     "auc_ci": [
+      0.6140773587323156,
+      0.7534893000369003
+     ],
+     "valid_draws": 2000,
+     "balanced_accuracy": 0.398989898989899,
+     "macro_ovr_auc": 0.6848190692320781,
+     "per_class_recall": {
+      "HC": 0.045454545454545456,
+      "MSA": 0.6666666666666666,
+      "PD": 0.7727272727272727,
+      "PSP": 0.1111111111111111
+     },
+     "binomial_p_one_sided_vs_chance": 0.0010221698010156423
+    },
+    "recording": {
+     "accuracy": 0.3546099290780142,
+     "correct": "150/423",
+     "auc": 0.6222181263421886,
+     "auc_ci": [
+      0.5754563562332703,
+      0.66594870093768
+     ]
+    }
+   },
+   "round6_svm_same_persons": {
+    "person": {
+     "n_units": 83,
+     "units_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "n_persons": 83,
+     "persons_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "majority_floor": 0.26506024096385544,
+     "accuracy": 0.6144578313253012,
+     "accuracy_ci_clopper_pearson": [
+      0.5011881702972295,
+      0.7193083386972492
+     ],
+     "correct": "51/83",
+     "confusion_rows_true_cols_pred": [
+      [
+       13,
+       1,
+       7,
+       1
+      ],
+      [
+       1,
+       16,
+       2,
+       2
+      ],
+      [
+       4,
+       0,
+       17,
+       1
+      ],
+      [
+       3,
+       6,
+       4,
+       5
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "MSA",
+      "PD",
+      "PSP"
+     ],
+     "auc": 0.8022019566308303,
+     "auc_ci": [
+      0.7348059895987534,
+      0.8650714301368958
+     ],
+     "valid_draws": 2000,
+     "balanced_accuracy": 0.6008297258297257,
+     "macro_ovr_auc": 0.8022019566308303,
+     "per_class_recall": {
+      "HC": 0.5909090909090909,
+      "MSA": 0.7619047619047619,
+      "PD": 0.7727272727272727,
+      "PSP": 0.2777777777777778
+     },
+     "binomial_p_one_sided_vs_chance": 2.4016867692783996e-12
+    },
+    "recording": {
+     "accuracy": 0.5200945626477541,
+     "correct": "220/423",
+     "auc": 0.7564288512548522,
+     "auc_ci": [
+      0.696333539129576,
+      0.8121167368106045
+     ]
+    }
+   },
+   "round6_svm_all_persons": {
+    "person": {
+     "n_units": 83,
+     "units_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "n_persons": 83,
+     "persons_by_class": {
+      "HC": 22,
+      "MSA": 21,
+      "PD": 22,
+      "PSP": 18
+     },
+     "majority_floor": 0.26506024096385544,
+     "accuracy": 0.6144578313253012,
+     "accuracy_ci_clopper_pearson": [
+      0.5011881702972295,
+      0.7193083386972492
+     ],
+     "correct": "51/83",
+     "confusion_rows_true_cols_pred": [
+      [
+       13,
+       1,
+       7,
+       1
+      ],
+      [
+       1,
+       16,
+       2,
+       2
+      ],
+      [
+       4,
+       0,
+       17,
+       1
+      ],
+      [
+       3,
+       6,
+       4,
+       5
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "MSA",
+      "PD",
+      "PSP"
+     ],
+     "auc": 0.8022019566308303,
+     "auc_ci": [
+      0.7348059895987534,
+      0.8650714301368958
+     ],
+     "valid_draws": 2000,
+     "balanced_accuracy": 0.6008297258297257,
+     "macro_ovr_auc": 0.8022019566308303,
+     "per_class_recall": {
+      "HC": 0.5909090909090909,
+      "MSA": 0.7619047619047619,
+      "PD": 0.7727272727272727,
+      "PSP": 0.2777777777777778
+     },
+     "binomial_p_one_sided_vs_chance": 2.4016867692783996e-12
+    },
+    "recording": {
+     "accuracy": 0.5200945626477541,
+     "correct": "220/423",
+     "auc": 0.7564288512548522,
+     "auc_ci": [
+      0.696333539129576,
+      0.8121167368106045
+     ]
+    }
+   },
+   "verdict": "normalization incomplete",
+   "chance_for_binomial": 0.25
+  },
+  "vowels_pd_vs_hc": {
+   "recordings_total": 214,
+   "recordings_kept": 214,
+   "dropped_per_class": {
+    "HC": 0,
+    "PD": 0
+   },
+   "persons_excluded": [],
+   "N_svm": {
+    "person": {
+     "n_units": 44,
+     "units_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "n_persons": 44,
+     "persons_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "majority_floor": 0.5,
+     "accuracy": 0.5909090909090909,
+     "accuracy_ci_clopper_pearson": [
+      0.43249642725215565,
+      0.7366205749186775
+     ],
+     "correct": "26/44",
+     "confusion_rows_true_cols_pred": [
+      [
+       13,
+       9
+      ],
+      [
+       9,
+       13
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.6198347107438017,
+     "auc_ci": [
+      0.4520833333333334,
+      0.7908506881013275
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.5909090909090909,
+     "specificity": 0.5909090909090909,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.14560761827294755,
+     "balanced_accuracy": 0.5909090909090909,
+     "per_class_recall": {
+      "HC": 0.5909090909090909,
+      "PD": 0.5909090909090909
+     }
+    },
+    "recording": {
+     "accuracy": 0.602803738317757,
+     "correct": "129/214",
+     "auc": 0.6062280701754386,
+     "auc_ci": [
+      0.477717365355233,
+      0.7305668401626222
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 8,
+     "other_only_correct": 3,
+     "p_exact_two_sided": 0.2265625
+    }
+   },
+   "N2_svm": {
+    "person": {
+     "n_units": 44,
+     "units_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "n_persons": 44,
+     "persons_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "majority_floor": 0.5,
+     "accuracy": 0.5,
+     "accuracy_ci_clopper_pearson": [
+      0.34561157349722044,
+      0.6543884265027795
+     ],
+     "correct": "22/44",
+     "confusion_rows_true_cols_pred": [
+      [
+       8,
+       14
+      ],
+      [
+       8,
+       14
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.5061983471074379,
+     "auc_ci": [
+      0.3333333333333333,
+      0.6897925582939785
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6363636363636364,
+     "specificity": 0.36363636363636365,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.559802089359664,
+     "balanced_accuracy": 0.5,
+     "per_class_recall": {
+      "HC": 0.36363636363636365,
+      "PD": 0.6363636363636364
+     }
+    },
+    "recording": {
+     "accuracy": 0.5233644859813084,
+     "correct": "112/214",
+     "auc": 0.5135964912280702,
+     "auc_ci": [
+      0.3845836326187477,
+      0.6374061569865979
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 11,
+     "other_only_correct": 2,
+     "p_exact_two_sided": 0.0224609375
+    }
+   },
+   "N_logreg": {
+    "person": {
+     "n_units": 44,
+     "units_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "n_persons": 44,
+     "persons_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "majority_floor": 0.5,
+     "accuracy": 0.5681818181818182,
+     "accuracy_ci_clopper_pearson": [
+      0.4103372161060351,
+      0.716506271910727
+     ],
+     "correct": "25/44",
+     "confusion_rows_true_cols_pred": [
+      [
+       13,
+       9
+      ],
+      [
+       10,
+       12
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.6198347107438016,
+     "auc_ci": [
+      0.4430292443064182,
+      0.7991557734204792
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.5454545454545454,
+     "specificity": 0.5909090909090909,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.22569041619806285,
+     "balanced_accuracy": 0.5681818181818181,
+     "per_class_recall": {
+      "HC": 0.5909090909090909,
+      "PD": 0.5454545454545454
+     }
+    },
+    "recording": {
+     "accuracy": 0.5747663551401869,
+     "correct": "123/214",
+     "auc": 0.5875438596491228,
+     "auc_ci": [
+      0.4646596605643756,
+      0.7071522638223386
+     ]
+    }
+   },
+   "N2_logreg": {
+    "person": {
+     "n_units": 44,
+     "units_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "n_persons": 44,
+     "persons_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "majority_floor": 0.5,
+     "accuracy": 0.5227272727272727,
+     "accuracy_ci_clopper_pearson": [
+      0.36689751659282954,
+      0.6753857836030039
+     ],
+     "correct": "23/44",
+     "confusion_rows_true_cols_pred": [
+      [
+       10,
+       12
+      ],
+      [
+       9,
+       13
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.5041322314049586,
+     "auc_ci": [
+      0.32712118271221535,
+      0.6854917763157891
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.5909090909090909,
+     "specificity": 0.45454545454545453,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.440197910640336,
+     "balanced_accuracy": 0.5227272727272727,
+     "per_class_recall": {
+      "HC": 0.45454545454545453,
+      "PD": 0.5909090909090909
+     }
+    },
+    "recording": {
+     "accuracy": 0.5,
+     "correct": "107/214",
+     "auc": 0.5083333333333333,
+     "auc_ci": [
+      0.39010796324245633,
+      0.6248366989236693
+     ]
+    }
+   },
+   "N2_conditions_only_svm": {
+    "person": {
+     "n_units": 44,
+     "units_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "n_persons": 44,
+     "persons_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "majority_floor": 0.5,
+     "accuracy": 0.5681818181818182,
+     "accuracy_ci_clopper_pearson": [
+      0.4103372161060351,
+      0.716506271910727
+     ],
+     "correct": "25/44",
+     "confusion_rows_true_cols_pred": [
+      [
+       7,
+       15
+      ],
+      [
+       4,
+       18
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.5516528925619835,
+     "auc_ci": [
+      0.37468519123896693,
+      0.7246467391304346
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.8181818181818182,
+     "specificity": 0.3181818181818182,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.22569041619806285,
+     "balanced_accuracy": 0.5681818181818182,
+     "per_class_recall": {
+      "HC": 0.3181818181818182,
+      "PD": 0.8181818181818182
+     }
+    },
+    "recording": {
+     "accuracy": 0.5654205607476636,
+     "correct": "121/214",
+     "auc": 0.5285964912280702,
+     "auc_ci": [
+      0.42575792315253375,
+      0.6325426523057252
+     ]
+    }
+   },
+   "round6_svm_same_persons": {
+    "person": {
+     "n_units": 44,
+     "units_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "n_persons": 44,
+     "persons_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "majority_floor": 0.5,
+     "accuracy": 0.7045454545454546,
+     "accuracy_ci_clopper_pearson": [
+      0.5479781519159294,
+      0.8323560187713235
+     ],
+     "correct": "31/44",
+     "confusion_rows_true_cols_pred": [
+      [
+       14,
+       8
+      ],
+      [
+       5,
+       17
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.7128099173553719,
+     "auc_ci": [
+      0.5534177559912854,
+      0.8666842105263157
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.7727272727272727,
+     "specificity": 0.6363636363636364,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.004779939428317448,
+     "balanced_accuracy": 0.7045454545454546,
+     "per_class_recall": {
+      "HC": 0.6363636363636364,
+      "PD": 0.7727272727272727
+     }
+    },
+    "recording": {
+     "accuracy": 0.6308411214953271,
+     "correct": "135/214",
+     "auc": 0.6746491228070175,
+     "auc_ci": [
+      0.5397551308490589,
+      0.8003338752008964
+     ]
+    }
+   },
+   "round6_svm_all_persons": {
+    "person": {
+     "n_units": 44,
+     "units_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "n_persons": 44,
+     "persons_by_class": {
+      "HC": 22,
+      "PD": 22
+     },
+     "majority_floor": 0.5,
+     "accuracy": 0.7045454545454546,
+     "accuracy_ci_clopper_pearson": [
+      0.5479781519159294,
+      0.8323560187713235
+     ],
+     "correct": "31/44",
+     "confusion_rows_true_cols_pred": [
+      [
+       14,
+       8
+      ],
+      [
+       5,
+       17
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.7128099173553719,
+     "auc_ci": [
+      0.5534177559912854,
+      0.8666842105263157
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.7727272727272727,
+     "specificity": 0.6363636363636364,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.004779939428317448,
+     "balanced_accuracy": 0.7045454545454546,
+     "per_class_recall": {
+      "HC": 0.6363636363636364,
+      "PD": 0.7727272727272727
+     }
+    },
+    "recording": {
+     "accuracy": 0.6308411214953271,
+     "correct": "135/214",
+     "auc": 0.6746491228070175,
+     "auc_ci": [
+      0.5397551308490589,
+      0.8003338752008964
+     ]
+    }
+   },
+   "verdict": "signal does not survive",
+   "chance_for_binomial": 0.5
+  },
+  "ahh_pd_vs_hc": {
+   "recordings_total": 81,
+   "recordings_kept": 67,
+   "dropped_per_class": {
+    "HC": 10,
+    "PD": 4
+   },
+   "persons_excluded": [
+    "ahh:HC_222K",
+    "ahh:HC_292J",
+    "ahh:HC_325J",
+    "ahh:HC_420J",
+    "ahh:HC_456K",
+    "ahh:HC_511K",
+    "ahh:HC_743R",
+    "ahh:HC_753G",
+    "ahh:HC_789Y",
+    "ahh:HC_942A",
+    "ahh:PD_545622718",
+    "ahh:PD_545789677",
+    "ahh:PD_545834603",
+    "ahh:PD_545841227"
+   ],
+   "N_svm": {
+    "person": {
+     "n_units": 67,
+     "units_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "n_persons": 67,
+     "persons_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "majority_floor": 0.5373134328358209,
+     "accuracy": 0.6567164179104478,
+     "accuracy_ci_clopper_pearson": [
+      0.5306170830702108,
+      0.768466602248849
+     ],
+     "correct": "44/67",
+     "confusion_rows_true_cols_pred": [
+      [
+       20,
+       11
+      ],
+      [
+       12,
+       24
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.7043010752688171,
+     "auc_ci": [
+      0.5758705357142858,
+      0.8208262684231121
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6666666666666666,
+     "specificity": 0.6451612903225806,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.006966937512143893,
+     "balanced_accuracy": 0.6559139784946236,
+     "per_class_recall": {
+      "HC": 0.6451612903225806,
+      "PD": 0.6666666666666666
+     }
+    },
+    "recording": {
+     "accuracy": 0.6567164179104478,
+     "correct": "44/67",
+     "auc": 0.7043010752688171,
+     "auc_ci": [
+      0.5758705357142858,
+      0.8208262684231121
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 10,
+     "other_only_correct": 5,
+     "p_exact_two_sided": 0.30175781249999994
+    }
+   },
+   "N2_svm": {
+    "person": {
+     "n_units": 67,
+     "units_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "n_persons": 67,
+     "persons_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "majority_floor": 0.5373134328358209,
+     "accuracy": 0.6119402985074627,
+     "accuracy_ci_clopper_pearson": [
+      0.48501813256673504,
+      0.7286319457595354
+     ],
+     "correct": "41/67",
+     "confusion_rows_true_cols_pred": [
+      [
+       17,
+       14
+      ],
+      [
+       12,
+       24
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.6881720430107526,
+     "auc_ci": [
+      0.5579176489755237,
+      0.8072402756658653
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6666666666666666,
+     "specificity": 0.5483870967741935,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.04321861713673541,
+     "balanced_accuracy": 0.60752688172043,
+     "per_class_recall": {
+      "HC": 0.5483870967741935,
+      "PD": 0.6666666666666666
+     }
+    },
+    "recording": {
+     "accuracy": 0.6119402985074627,
+     "correct": "41/67",
+     "auc": 0.6881720430107526,
+     "auc_ci": [
+      0.5579176489755237,
+      0.8072402756658653
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 12,
+     "other_only_correct": 4,
+     "p_exact_two_sided": 0.076812744140625
+    }
+   },
+   "N_logreg": {
+    "person": {
+     "n_units": 67,
+     "units_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "n_persons": 67,
+     "persons_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "majority_floor": 0.5373134328358209,
+     "accuracy": 0.6567164179104478,
+     "accuracy_ci_clopper_pearson": [
+      0.5306170830702108,
+      0.768466602248849
+     ],
+     "correct": "44/67",
+     "confusion_rows_true_cols_pred": [
+      [
+       18,
+       13
+      ],
+      [
+       10,
+       26
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.6810035842293907,
+     "auc_ci": [
+      0.5504741671372106,
+      0.7993010752688171
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.7222222222222222,
+     "specificity": 0.5806451612903226,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.006966937512143893,
+     "balanced_accuracy": 0.6514336917562724,
+     "per_class_recall": {
+      "HC": 0.5806451612903226,
+      "PD": 0.7222222222222222
+     }
+    },
+    "recording": {
+     "accuracy": 0.6567164179104478,
+     "correct": "44/67",
+     "auc": 0.6810035842293907,
+     "auc_ci": [
+      0.5504741671372106,
+      0.7993010752688171
+     ]
+    }
+   },
+   "N2_logreg": {
+    "person": {
+     "n_units": 67,
+     "units_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "n_persons": 67,
+     "persons_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "majority_floor": 0.5373134328358209,
+     "accuracy": 0.5671641791044776,
+     "accuracy_ci_clopper_pearson": [
+      0.44040983136667045,
+      0.6877873203064536
+     ],
+     "correct": "38/67",
+     "confusion_rows_true_cols_pred": [
+      [
+       15,
+       16
+      ],
+      [
+       13,
+       23
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.6290322580645161,
+     "auc_ci": [
+      0.4928679481620658,
+      0.7590553857906799
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6388888888888888,
+     "specificity": 0.4838709677419355,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.16421603134859486,
+     "balanced_accuracy": 0.5613799283154122,
+     "per_class_recall": {
+      "HC": 0.4838709677419355,
+      "PD": 0.6388888888888888
+     }
+    },
+    "recording": {
+     "accuracy": 0.5671641791044776,
+     "correct": "38/67",
+     "auc": 0.6290322580645161,
+     "auc_ci": [
+      0.4928679481620658,
+      0.7590553857906799
+     ]
+    }
+   },
+   "N2_conditions_only_svm": {
+    "person": {
+     "n_units": 67,
+     "units_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "n_persons": 67,
+     "persons_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "majority_floor": 0.5373134328358209,
+     "accuracy": 0.6865671641791045,
+     "accuracy_ci_clopper_pearson": [
+      0.5616019840685927,
+      0.7944212758667627
+     ],
+     "correct": "46/67",
+     "confusion_rows_true_cols_pred": [
+      [
+       19,
+       12
+      ],
+      [
+       9,
+       27
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.7365591397849462,
+     "auc_ci": [
+      0.6108058608058609,
+      0.8548416158093578
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.75,
+     "specificity": 0.6129032258064516,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.0015326588348043698,
+     "balanced_accuracy": 0.6814516129032258,
+     "per_class_recall": {
+      "HC": 0.6129032258064516,
+      "PD": 0.75
+     }
+    },
+    "recording": {
+     "accuracy": 0.6865671641791045,
+     "correct": "46/67",
+     "auc": 0.7365591397849462,
+     "auc_ci": [
+      0.6108058608058609,
+      0.8548416158093578
+     ]
+    }
+   },
+   "round6_svm_same_persons": {
+    "person": {
+     "n_units": 67,
+     "units_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "n_persons": 67,
+     "persons_by_class": {
+      "HC": 31,
+      "PD": 36
+     },
+     "majority_floor": 0.5373134328358209,
+     "accuracy": 0.7313432835820896,
+     "accuracy_ci_clopper_pearson": [
+      0.6090377783542276,
+      0.8323593055236713
+     ],
+     "correct": "49/67",
+     "confusion_rows_true_cols_pred": [
+      [
+       24,
+       7
+      ],
+      [
+       11,
+       25
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.717741935483871,
+     "auc_ci": [
+      0.5787236987818384,
+      0.8414141414141414
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6944444444444444,
+     "specificity": 0.7741935483870968,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 9.71488932074072e-05,
+     "balanced_accuracy": 0.7343189964157706,
+     "per_class_recall": {
+      "HC": 0.7741935483870968,
+      "PD": 0.6944444444444444
+     }
+    },
+    "recording": {
+     "accuracy": 0.7313432835820896,
+     "correct": "49/67",
+     "auc": 0.717741935483871,
+     "auc_ci": [
+      0.5787236987818384,
+      0.8414141414141414
+     ]
+    }
+   },
+   "round6_svm_all_persons": {
+    "person": {
+     "n_units": 81,
+     "units_by_class": {
+      "HC": 41,
+      "PD": 40
+     },
+     "n_persons": 81,
+     "persons_by_class": {
+      "HC": 41,
+      "PD": 40
+     },
+     "majority_floor": 0.5061728395061729,
+     "accuracy": 0.691358024691358,
+     "accuracy_ci_clopper_pearson": [
+      0.5789196420792093,
+      0.7893176456197142
+     ],
+     "correct": "56/81",
+     "confusion_rows_true_cols_pred": [
+      [
+       29,
+       12
+      ],
+      [
+       13,
+       27
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.6926829268292682,
+     "auc_ci": [
+      0.5733397926478284,
+      0.8029073658923469
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.675,
+     "specificity": 0.7073170731707317,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.0003760630323170385,
+     "balanced_accuracy": 0.6911585365853659,
+     "per_class_recall": {
+      "HC": 0.7073170731707317,
+      "PD": 0.675
+     }
+    },
+    "recording": {
+     "accuracy": 0.691358024691358,
+     "correct": "56/81",
+     "auc": 0.6926829268292682,
+     "auc_ci": [
+      0.5733397926478284,
+      0.8029073658923469
+     ]
+    }
+   },
+   "verdict": "normalization incomplete",
+   "chance_for_binomial": 0.5
+  },
+  "text_pd_vs_hc": {
+   "recordings_total": 73,
+   "recordings_kept": 73,
+   "dropped_per_class": {
+    "HC": 0,
+    "PD": 0
+   },
+   "persons_excluded": [],
+   "N_svm": {
+    "person": {
+     "n_units": 37,
+     "units_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "n_persons": 37,
+     "persons_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "majority_floor": 0.5675675675675675,
+     "accuracy": 0.7837837837837838,
+     "accuracy_ci_clopper_pearson": [
+      0.6178635082284365,
+      0.9017343641645402
+     ],
+     "correct": "29/37",
+     "confusion_rows_true_cols_pred": [
+      [
+       17,
+       4
+      ],
+      [
+       4,
+       12
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.8809523809523809,
+     "auc_ci": [
+      0.7237700534759357,
+      0.9854251012145747
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.75,
+     "specificity": 0.8095238095238095,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.0003764485300052911,
+     "balanced_accuracy": 0.7797619047619048,
+     "per_class_recall": {
+      "HC": 0.8095238095238095,
+      "PD": 0.75
+     }
+    },
+    "recording": {
+     "accuracy": 0.7945205479452054,
+     "correct": "58/73",
+     "auc": 0.8233486943164362,
+     "auc_ci": [
+      0.6674081387362637,
+      0.9377902876693199
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 3,
+     "other_only_correct": 3,
+     "p_exact_two_sided": 1.0
+    }
+   },
+   "N2_svm": {
+    "person": {
+     "n_units": 37,
+     "units_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "n_persons": 37,
+     "persons_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "majority_floor": 0.5675675675675675,
+     "accuracy": 0.7567567567567568,
+     "accuracy_ci_clopper_pearson": [
+      0.5880083075759437,
+      0.8822748256924903
+     ],
+     "correct": "28/37",
+     "confusion_rows_true_cols_pred": [
+      [
+       16,
+       5
+      ],
+      [
+       4,
+       12
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.8482142857142857,
+     "auc_ci": [
+      0.6831945228684358,
+      0.9666911764705882
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.75,
+     "specificity": 0.7619047619047619,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.0012816039961762726,
+     "balanced_accuracy": 0.7559523809523809,
+     "per_class_recall": {
+      "HC": 0.7619047619047619,
+      "PD": 0.75
+     }
+    },
+    "recording": {
+     "accuracy": 0.7808219178082192,
+     "correct": "57/73",
+     "auc": 0.7949308755760369,
+     "auc_ci": [
+      0.6442300156739813,
+      0.910545766590389
+     ]
+    },
+    "mcnemar_vs_round6_same_persons": {
+     "reference_only_correct": 3,
+     "other_only_correct": 2,
+     "p_exact_two_sided": 1.0
+    }
+   },
+   "N_logreg": {
+    "person": {
+     "n_units": 37,
+     "units_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "n_persons": 37,
+     "persons_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "majority_floor": 0.5675675675675675,
+     "accuracy": 0.7297297297297297,
+     "accuracy_ci_clopper_pearson": [
+      0.5588063664242642,
+      0.8620974155865022
+     ],
+     "correct": "27/37",
+     "confusion_rows_true_cols_pred": [
+      [
+       17,
+       4
+      ],
+      [
+       6,
+       10
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.7738095238095238,
+     "auc_ci": [
+      0.5993186523621306,
+      0.9147170231729056
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.625,
+     "specificity": 0.8095238095238095,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.003816039301455021,
+     "balanced_accuracy": 0.7172619047619048,
+     "per_class_recall": {
+      "HC": 0.8095238095238095,
+      "PD": 0.625
+     }
+    },
+    "recording": {
+     "accuracy": 0.7123287671232876,
+     "correct": "52/73",
+     "auc": 0.7503840245775731,
+     "auc_ci": [
+      0.5867832772066642,
+      0.885834826762246
+     ]
+    }
+   },
+   "N2_logreg": {
+    "person": {
+     "n_units": 37,
+     "units_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "n_persons": 37,
+     "persons_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "majority_floor": 0.5675675675675675,
+     "accuracy": 0.8108108108108109,
+     "accuracy_ci_clopper_pearson": [
+      0.6484476216305258,
+      0.9203788791471232
+     ],
+     "correct": "30/37",
+     "confusion_rows_true_cols_pred": [
+      [
+       19,
+       2
+      ],
+      [
+       5,
+       11
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.800595238095238,
+     "auc_ci": [
+      0.6227368421052633,
+      0.9382569758672699
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6875,
+     "specificity": 0.9047619047619048,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 9.553821291774511e-05,
+     "balanced_accuracy": 0.7961309523809523,
+     "per_class_recall": {
+      "HC": 0.9047619047619048,
+      "PD": 0.6875
+     }
+    },
+    "recording": {
+     "accuracy": 0.7123287671232876,
+     "correct": "52/73",
+     "auc": 0.7803379416282642,
+     "auc_ci": [
+      0.6145729166666667,
+      0.9108522727272726
+     ]
+    }
+   },
+   "N2_conditions_only_svm": {
+    "person": {
+     "n_units": 37,
+     "units_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "n_persons": 37,
+     "persons_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "majority_floor": 0.5675675675675675,
+     "accuracy": 0.7027027027027027,
+     "accuracy_ci_clopper_pearson": [
+      0.5302004650059331,
+      0.8412745636203716
+     ],
+     "correct": "26/37",
+     "confusion_rows_true_cols_pred": [
+      [
+       19,
+       2
+      ],
+      [
+       9,
+       7
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.7261904761904762,
+     "auc_ci": [
+      0.54,
+      0.8940151515151511
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.4375,
+     "specificity": 0.9047619047619048,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.010036925959866494,
+     "balanced_accuracy": 0.6711309523809523,
+     "per_class_recall": {
+      "HC": 0.9047619047619048,
+      "PD": 0.4375
+     }
+    },
+    "recording": {
+     "accuracy": 0.6712328767123288,
+     "correct": "49/73",
+     "auc": 0.6728110599078341,
+     "auc_ci": [
+      0.5343712797619048,
+      0.8062208433014354
+     ]
+    }
+   },
+   "round6_svm_same_persons": {
+    "person": {
+     "n_units": 37,
+     "units_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "n_persons": 37,
+     "persons_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "majority_floor": 0.5675675675675675,
+     "accuracy": 0.7837837837837838,
+     "accuracy_ci_clopper_pearson": [
+      0.6178635082284365,
+      0.9017343641645402
+     ],
+     "correct": "29/37",
+     "confusion_rows_true_cols_pred": [
+      [
+       18,
+       3
+      ],
+      [
+       5,
+       11
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.8125,
+     "auc_ci": [
+      0.6352599789915966,
+      0.9518888888888887
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6875,
+     "specificity": 0.8571428571428571,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.0003764485300052911,
+     "balanced_accuracy": 0.7723214285714286,
+     "per_class_recall": {
+      "HC": 0.8571428571428571,
+      "PD": 0.6875
+     }
+    },
+    "recording": {
+     "accuracy": 0.7123287671232876,
+     "correct": "52/73",
+     "auc": 0.7949308755760369,
+     "auc_ci": [
+      0.6339108659955737,
+      0.91819493006993
+     ]
+    }
+   },
+   "round6_svm_all_persons": {
+    "person": {
+     "n_units": 37,
+     "units_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "n_persons": 37,
+     "persons_by_class": {
+      "HC": 21,
+      "PD": 16
+     },
+     "majority_floor": 0.5675675675675675,
+     "accuracy": 0.7837837837837838,
+     "accuracy_ci_clopper_pearson": [
+      0.6178635082284365,
+      0.9017343641645402
+     ],
+     "correct": "29/37",
+     "confusion_rows_true_cols_pred": [
+      [
+       18,
+       3
+      ],
+      [
+       5,
+       11
+      ]
+     ],
+     "class_order": [
+      "HC",
+      "PD"
+     ],
+     "auc": 0.8125,
+     "auc_ci": [
+      0.6352599789915966,
+      0.9518888888888887
+     ],
+     "valid_draws": 2000,
+     "sensitivity": 0.6875,
+     "specificity": 0.8571428571428571,
+     "positive_class": "PD",
+     "binomial_p_one_sided_vs_chance": 0.0003764485300052911,
+     "balanced_accuracy": 0.7723214285714286,
+     "per_class_recall": {
+      "HC": 0.8571428571428571,
+      "PD": 0.6875
+     }
+    },
+    "recording": {
+     "accuracy": 0.7123287671232876,
+     "correct": "52/73",
+     "auc": 0.7949308755760369,
+     "auc_ci": [
+      0.6339108659955737,
+      0.91819493006993
+     ]
+    }
+   },
+   "verdict": "normalization incomplete",
+   "chance_for_binomial": 0.5
+  }
+ }
+}

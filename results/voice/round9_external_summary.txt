@@ -1,0 +1,18 @@
+NeuroTrace Round 9 - PART V9: external validation on the Italian Parkinson's Voice and Speech dataset
+========================================================================
+
+PROVENANCE
+Rules fixed before any model output on this dataset: docstring of scripts/r9_external.py. Frozen models
+were trained on KCL / Figshare only; the Italian data never influenced any weight, C or threshold in E1
+and E4a. Person-level metrics; threshold 0.5. Nothing earlier was overwritten.
+Run on 2026-11-30. Files used: 222 {'PD|reading|44100': 20, 'PD|vowel_a|44100': 20, 'PD|reading|16000': 31, 'PD|vowel_a|16000': 35, 'EHC|reading|16000': 42, 'EHC|vowel_a|16000': 44, 'YHC|reading|16000': 30}
+E1 frozen model: KCL ReadText, 37 persons, C = 0.1.
+
+E1 PRIMARY frozen KCL model -> Italian reading, PD vs EHC, 16 kHz-native: persons 38 (PD 17, HC 21): AUC 0.759 [0.583, 0.904], acc 0.605 [0.434, 0.760] (23/38), sens 0.824, spec 0.429, floor 0.553
+  secondary, all files (device-confounded): persons 45 (PD 24, HC 21): AUC 0.732 [0.571, 0.875], acc 0.622 [0.465, 0.762] (28/45), sens 0.792, spec 0.429, floor 0.533
+  secondary, + young controls (age-confounded), 16 kHz: persons 53 (PD 17, HC 36): AUC 0.848 [0.733, 0.940], acc 0.698 [0.557, 0.817] (37/53), sens 0.824, spec 0.639, floor 0.679
+E2 method replication, Italian internal person-split CV (5x3), reading, PD vs EHC, 16 kHz: persons 38 (PD 17, HC 21): AUC 1.000 [1.000, 1.000], acc 1.000 [0.907, 1.000] (38/38), sens 1.000, spec 1.000, floor 0.553
+E3 stopwatch baseline (trimmed reading duration only), same CV: persons 38 (PD 17, HC 21): AUC 0.683 [0.481, 0.855], acc 0.711 [0.541, 0.846] (27/38), sens 0.412, spec 0.952, floor 0.553
+  secondary E2 with all files (device-confounded): persons 45 (PD 24, HC 21): AUC 0.974 [0.905, 1.000], acc 0.956 [0.849, 0.995] (43/45), sens 0.958, spec 0.952, floor 0.533
+E4a frozen Figshare /a/ model -> Italian /a/, PD vs EHC, 16 kHz: persons 39 (PD 17, HC 22): AUC 0.267 [0.109, 0.450], acc 0.308 [0.170, 0.476] (12/39), sens 0.353, spec 0.273, floor 0.564
+E4b Italian /a/ internal person-split CV (5x3), PD vs EHC, 16 kHz: persons 39 (PD 17, HC 22): AUC 0.979 [0.934, 1.000], acc 0.923 [0.791, 0.984] (36/39), sens 0.882, spec 0.955, floor 0.564

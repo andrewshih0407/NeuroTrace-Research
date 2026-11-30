@@ -1,0 +1,139 @@
+NeuroTrace Round 7 - PART V7 (voice) summary
+============================================================
+
+PROVENANCE
+This analysis plan (Round 7, PART V7) was fixed before running. No rule, threshold, feature, fold or
+metric was changed after seeing results. Every number is reported, including worse ones. No earlier
+result file was overwritten (Round 7 files are new; caches in checkpoints/round7).
+Pre-stated choices where the plan was silent are in scripts/r7_common.py (docstring), written before
+any Round 7 voice number existed. One was amended before any feature was extracted: CPPS uses Praat's
+'Robust' trend fit instead of 'Robust slow' (12.3 s per window, about 17 h in total; 'Robust' 0.13 s).
+Round-5 reference substitution (carried from Round 6): Round 5 result files are not on this laptop;
+results_cv/_round5_partial/analysis1.json is the Round-5 reference for the handwriting part.
+Model selection: every candidate configuration is compared ONLY by an inner GroupKFold(3) (persons) on
+each outer training fold (person-level balanced accuracy); the winner is refit on the outer training
+fold and scored on the outer test fold. Outer folds = StratifiedGroupKFold(5) x 3, seeds 42-44, built
+on recordings exactly as Round 6, so the person folds equal Round 6's. GPU (RTX 5060) used for V-D.
+Schedule: run on 2026-11-29.
+
+APP.PY FIX
+  app.py's voice extract_features now calls extract_features_for_file from neurotrace_rerun.py (loaded
+  verbatim from its source; that script runs its analysis on import) + 3 zero columns. The old app.py
+  is kept as app_before_round7.py. Verification on the Round 6 V4 files (deployed models):
+    figshare_vowels/HC PD_vs_HC_vowels: max |feature diff| vs Round 6 cache 0; prediction app 0 vs cache 0; max |prob diff| 0
+    figshare_vowels/HC Vowels_4class_HC_PD_PSP_MSA: max |feature diff| vs Round 6 cache 0; prediction app 0 vs cache 0; max |prob diff| 0
+    figshare_vowels/PD PD_vs_HC_vowels: max |feature diff| vs Round 6 cache 0; prediction app 1 vs cache 1; max |prob diff| 0
+    figshare_vowels/PD Vowels_4class_HC_PD_PSP_MSA: max |feature diff| vs Round 6 cache 0; prediction app 2 vs cache 2; max |prob diff| 0
+    ahh_figshare/HC PD_vs_HC_AHH: max |feature diff| vs Round 6 cache 0; prediction app 0 vs cache 0; max |prob diff| 0
+    ahh_figshare/PD PD_vs_HC_AHH: max |feature diff| vs Round 6 cache 0; prediction app 0 vs cache 0; max |prob diff| 0
+    kcl_ReadText/HC PD_vs_HC_text: max |feature diff| vs Round 6 cache 0; prediction app 0 vs cache 0; max |prob diff| 0
+  => same prediction on all 7 checks: True.
+  Remaining limitation: the training extractor drops the first 33 s only when the file path contains
+  'ReadText'; an uploaded file's temp path never does, so an uploaded reading is used whole.
+
+WINDOWS (1.0 s, non-overlapping, after leading/trailing silence trim at 30 dB)
+  fourclass_vowels: 423 recordings, 6294 windows, 83 persons, median 65 windows/person, 0 recordings without a full window
+  ahh_pd_vs_hc: 81 recordings, 228 windows, 81 persons, median 3 windows/person, 0 recordings without a full window
+  vowels_pd_vs_hc: 214 recordings, 3652 windows, 44 persons, median 70 windows/person, 0 recordings without a full window
+  text_pd_vs_hc: 73 recordings, 8768 windows, 37 persons, median 239 windows/person, 0 recordings without a full window
+
+PRIMARY: NESTED SELECTED MODEL (persons; threshold 0.5 / argmax)
+  [fourclass_vowels]
+    selected model         acc 0.482 [0.371, 0.594] (40/83), floor 0.265, bal acc 0.485, AUC 0.744 [0.669, 0.812]
+    Round 6 unsegmented V-A acc 0.614 [0.501, 0.719] (51/83), floor 0.265, bal acc 0.601, AUC 0.802 [0.735, 0.867]
+    McNemar selected vs Round 6 unsegmented V-A: 11 vs 22, exact p = 0.0801
+    families picked in the 15 outer folds: VA_svm 4, VB_svm 1, VC_svm 2, VC_lr 3, VD_w2v_mid_lr 1, VE_svm 3, VE_lr 1
+    per-class recall {'HC': 0.409, 'MSA': 0.714, 'PD': 0.318, 'PSP': 0.5}; confusion rows=true [np.str_('HC'), np.str_('MSA'), np.str_('PD'), np.str_('PSP')]: [[9, 0, 10, 3], [1, 15, 3, 2], [9, 6, 7, 0], [3, 3, 3, 9]]
+  [ahh_pd_vs_hc]
+    selected model         acc 0.568 [0.453, 0.678] (46/81), floor 0.506, sens 0.650, spec 0.488, AUC 0.676 [0.551, 0.787]
+    Round 6 unsegmented V-A acc 0.691 [0.579, 0.789] (56/81), floor 0.506, sens 0.675, spec 0.707, AUC 0.693 [0.563, 0.803]
+    McNemar selected vs Round 6 unsegmented V-A: 9 vs 19, exact p = 0.0872
+    families picked in the 15 outer folds: VC_lr 1, VD_w2v_mid_lr 8, VD_wavlm_final_lr 2, VD_wavlm_mid_lr 3, VE_lr 1
+  [vowels_pd_vs_hc]
+    selected model         acc 0.568 [0.410, 0.717] (25/44), floor 0.500, sens 0.500, spec 0.636, AUC 0.579 [0.411, 0.744]
+    Round 6 unsegmented V-A acc 0.705 [0.548, 0.832] (31/44), floor 0.500, sens 0.773, spec 0.636, AUC 0.713 [0.556, 0.863]
+    McNemar selected vs Round 6 unsegmented V-A: 2 vs 8, exact p = 0.1094
+    families picked in the 15 outer folds: VA_svm 4, VB_svm 1, VB_lr 1, VC_svm 1, VC_lr 2, VD_w2v_final_lr 2, VD_wavlm_final_lr 1, VE_svm 3
+  [text_pd_vs_hc]
+    selected model         acc 0.892 [0.746, 0.970] (33/37), floor 0.568, sens 0.750, spec 1.000, AUC 0.878 [0.740, 0.982]
+    Round 6 unsegmented V-A acc 0.784 [0.618, 0.902] (29/37), floor 0.568, sens 0.688, spec 0.857, AUC 0.812 [0.643, 0.956]
+    McNemar selected vs Round 6 unsegmented V-A: 4 vs 0, exact p = 0.1250
+    families picked in the 15 outer folds: VA_svm 1, VB_svm 1, VC_svm 2, VD_w2v_final_lr 1, VD_w2v_mid_lr 6, VD_wavlm_mid_lr 2, VE_svm 2
+
+CANDIDATE TABLE (each family's own outer-CV result, inner-tuned grid; NOT A SELECTION-FREE ESTIMATE)
+  [fourclass_vowels]
+    VA_svm             acc 0.542 [0.429, 0.652] (45/83), floor 0.265, bal acc 0.542, AUC 0.730 [0.652, 0.799]; mean inner bal acc 0.480
+    VB_svm             acc 0.422 [0.314, 0.535] (35/83), floor 0.265, bal acc 0.425, AUC 0.709 [0.640, 0.773]; mean inner bal acc 0.466
+    VB_lr              acc 0.361 [0.259, 0.474] (30/83), floor 0.265, bal acc 0.361, AUC 0.678 [0.610, 0.746]; mean inner bal acc 0.384
+    VC_svm             acc 0.482 [0.371, 0.594] (40/83), floor 0.265, bal acc 0.485, AUC 0.726 [0.652, 0.794]; mean inner bal acc 0.470
+    VC_lr              acc 0.530 [0.417, 0.641] (44/83), floor 0.265, bal acc 0.530, AUC 0.766 [0.687, 0.835]; mean inner bal acc 0.472
+    VD_w2v_final_lr    acc 0.494 [0.382, 0.606] (41/83), floor 0.265, bal acc 0.496, AUC 0.693 [0.612, 0.772]; mean inner bal acc 0.389
+    VD_w2v_mid_lr      acc 0.494 [0.382, 0.606] (41/83), floor 0.265, bal acc 0.499, AUC 0.738 [0.661, 0.813]; mean inner bal acc 0.429
+    VD_wavlm_final_lr  acc 0.446 [0.337, 0.559] (37/83), floor 0.265, bal acc 0.446, AUC 0.703 [0.628, 0.770]; mean inner bal acc 0.403
+    VD_wavlm_mid_lr    acc 0.494 [0.382, 0.606] (41/83), floor 0.265, bal acc 0.500, AUC 0.731 [0.653, 0.806]; mean inner bal acc 0.427
+    VE_svm             acc 0.458 [0.348, 0.571] (38/83), floor 0.265, bal acc 0.462, AUC 0.739 [0.664, 0.805]; mean inner bal acc 0.493
+    VE_lr              acc 0.518 [0.406, 0.629] (43/83), floor 0.265, bal acc 0.519, AUC 0.766 [0.694, 0.830]; mean inner bal acc 0.466
+  [ahh_pd_vs_hc]
+    VA_svm             acc 0.531 [0.417, 0.643] (43/81), floor 0.506, sens 0.700, spec 0.366, AUC 0.541 [0.409, 0.667]; mean inner bal acc 0.603
+    VB_svm             acc 0.481 [0.369, 0.595] (39/81), floor 0.506, sens 0.625, spec 0.341, AUC 0.506 [0.374, 0.624]; mean inner bal acc 0.591
+    VB_lr              acc 0.605 [0.490, 0.712] (49/81), floor 0.506, sens 0.625, spec 0.585, AUC 0.606 [0.477, 0.725]; mean inner bal acc 0.587
+    VC_svm             acc 0.580 [0.465, 0.689] (47/81), floor 0.506, sens 0.625, spec 0.537, AUC 0.607 [0.472, 0.733]; mean inner bal acc 0.588
+    VC_lr              acc 0.630 [0.515, 0.734] (51/81), floor 0.506, sens 0.625, spec 0.634, AUC 0.641 [0.522, 0.762]; mean inner bal acc 0.596
+    VD_w2v_final_lr    acc 0.642 [0.528, 0.746] (52/81), floor 0.506, sens 0.750, spec 0.537, AUC 0.659 [0.537, 0.771]; mean inner bal acc 0.579
+    VD_w2v_mid_lr      acc 0.679 [0.566, 0.778] (55/81), floor 0.506, sens 0.725, spec 0.634, AUC 0.774 [0.665, 0.867]; mean inner bal acc 0.687
+    VD_wavlm_final_lr  acc 0.691 [0.579, 0.789] (56/81), floor 0.506, sens 0.775, spec 0.610, AUC 0.684 [0.557, 0.800]; mean inner bal acc 0.641
+    VD_wavlm_mid_lr    acc 0.642 [0.528, 0.746] (52/81), floor 0.506, sens 0.675, spec 0.610, AUC 0.676 [0.554, 0.788]; mean inner bal acc 0.669
+    VE_svm             acc 0.605 [0.490, 0.712] (49/81), floor 0.506, sens 0.675, spec 0.537, AUC 0.635 [0.507, 0.760]; mean inner bal acc 0.607
+    VE_lr              acc 0.593 [0.478, 0.701] (48/81), floor 0.506, sens 0.600, spec 0.585, AUC 0.613 [0.485, 0.733]; mean inner bal acc 0.574
+  [vowels_pd_vs_hc]
+    VA_svm             acc 0.614 [0.455, 0.756] (27/44), floor 0.500, sens 0.636, spec 0.591, AUC 0.624 [0.466, 0.789]; mean inner bal acc 0.651
+    VB_svm             acc 0.523 [0.367, 0.675] (23/44), floor 0.500, sens 0.455, spec 0.591, AUC 0.556 [0.382, 0.723]; mean inner bal acc 0.623
+    VB_lr              acc 0.568 [0.410, 0.717] (25/44), floor 0.500, sens 0.455, spec 0.682, AUC 0.616 [0.444, 0.778]; mean inner bal acc 0.583
+    VC_svm             acc 0.568 [0.410, 0.717] (25/44), floor 0.500, sens 0.500, spec 0.636, AUC 0.665 [0.487, 0.816]; mean inner bal acc 0.654
+    VC_lr              acc 0.682 [0.524, 0.814] (30/44), floor 0.500, sens 0.636, spec 0.727, AUC 0.725 [0.562, 0.868]; mean inner bal acc 0.635
+    VD_w2v_final_lr    acc 0.614 [0.455, 0.756] (27/44), floor 0.500, sens 0.545, spec 0.682, AUC 0.605 [0.421, 0.787]; mean inner bal acc 0.622
+    VD_w2v_mid_lr      acc 0.591 [0.432, 0.737] (26/44), floor 0.500, sens 0.500, spec 0.682, AUC 0.616 [0.433, 0.781]; mean inner bal acc 0.595
+    VD_wavlm_final_lr  acc 0.432 [0.283, 0.590] (19/44), floor 0.500, sens 0.409, spec 0.455, AUC 0.432 [0.261, 0.614]; mean inner bal acc 0.583
+    VD_wavlm_mid_lr    acc 0.409 [0.263, 0.568] (18/44), floor 0.500, sens 0.409, spec 0.409, AUC 0.444 [0.269, 0.625]; mean inner bal acc 0.539
+    VE_svm             acc 0.636 [0.478, 0.776] (28/44), floor 0.500, sens 0.636, spec 0.636, AUC 0.663 [0.491, 0.818]; mean inner bal acc 0.662
+    VE_lr              acc 0.682 [0.524, 0.814] (30/44), floor 0.500, sens 0.636, spec 0.727, AUC 0.702 [0.532, 0.853]; mean inner bal acc 0.598
+  [text_pd_vs_hc]
+    VA_svm             acc 0.838 [0.680, 0.938] (31/37), floor 0.568, sens 0.688, spec 0.952, AUC 0.863 [0.712, 0.979]; mean inner bal acc 0.762
+    VB_svm             acc 0.784 [0.618, 0.902] (29/37), floor 0.568, sens 0.562, spec 0.952, AUC 0.827 [0.661, 0.955]; mean inner bal acc 0.689
+    VB_lr              acc 0.595 [0.421, 0.752] (22/37), floor 0.568, sens 0.125, spec 0.952, AUC 0.729 [0.544, 0.885]; mean inner bal acc 0.517
+    VC_svm             acc 0.838 [0.680, 0.938] (31/37), floor 0.568, sens 0.688, spec 0.952, AUC 0.854 [0.700, 0.971]; mean inner bal acc 0.785
+    VC_lr              acc 0.838 [0.680, 0.938] (31/37), floor 0.568, sens 0.750, spec 0.905, AUC 0.857 [0.703, 0.973]; mean inner bal acc 0.686
+    VD_w2v_final_lr    acc 0.865 [0.712, 0.955] (32/37), floor 0.568, sens 0.688, spec 1.000, AUC 0.902 [0.776, 0.994]; mean inner bal acc 0.788
+    VD_w2v_mid_lr      acc 0.892 [0.746, 0.970] (33/37), floor 0.568, sens 0.750, spec 1.000, AUC 0.911 [0.801, 1.000]; mean inner bal acc 0.816
+    VD_wavlm_final_lr  acc 0.865 [0.712, 0.955] (32/37), floor 0.568, sens 0.688, spec 1.000, AUC 0.875 [0.734, 0.982]; mean inner bal acc 0.788
+    VD_wavlm_mid_lr    acc 0.865 [0.712, 0.955] (32/37), floor 0.568, sens 0.688, spec 1.000, AUC 0.866 [0.719, 0.976]; mean inner bal acc 0.804
+    VE_svm             acc 0.838 [0.680, 0.938] (31/37), floor 0.568, sens 0.750, spec 0.905, AUC 0.860 [0.712, 0.970]; mean inner bal acc 0.773
+    VE_lr              acc 0.784 [0.618, 0.902] (29/37), floor 0.568, sens 0.688, spec 0.857, AUC 0.863 [0.724, 0.965]; mean inner bal acc 0.692
+
+CONFOUND CHECKS (selected model of each task)
+  [fourclass_vowels] Round 6 conditions-only AUC 0.781 (recording conditions alone predict the label)
+    selected refit without duration/RMS/loudness features: acc 0.422 [0.314, 0.535] (35/83), floor 0.265, bal acc 0.426, AUC 0.730 [0.653, 0.798]
+    folds where the selected family had such features: 13/15 (V-B and V-D have none; those folds keep the selected model unchanged. wav2vec2's feature extractor normalises each window to zero mean / unit variance, WavLM-base-plus's does not)
+    McNemar vs selected: 6 vs 1, exact p = 0.1250
+  [ahh_pd_vs_hc] Round 6 conditions-only AUC 0.700 (conditions-only AUC below the 0.75 rule)
+    selected refit without duration/RMS/loudness features: acc 0.593 [0.478, 0.701] (48/81), floor 0.506, sens 0.650, spec 0.537, AUC 0.677 [0.553, 0.788]
+    folds where the selected family had such features: 2/15 (V-B and V-D have none; those folds keep the selected model unchanged. wav2vec2's feature extractor normalises each window to zero mean / unit variance, WavLM-base-plus's does not)
+    McNemar vs selected: 0 vs 2, exact p = 0.5000
+  [vowels_pd_vs_hc] Round 6 conditions-only AUC 0.742 (conditions-only AUC below the 0.75 rule)
+    selected refit without duration/RMS/loudness features: acc 0.614 [0.455, 0.756] (27/44), floor 0.500, sens 0.500, spec 0.727, AUC 0.560 [0.390, 0.728]
+    folds where the selected family had such features: 10/15 (V-B and V-D have none; those folds keep the selected model unchanged. wav2vec2's feature extractor normalises each window to zero mean / unit variance, WavLM-base-plus's does not)
+    McNemar vs selected: 0 vs 2, exact p = 0.5000
+  [text_pd_vs_hc] Round 6 conditions-only AUC 0.554 (conditions-only AUC below the 0.75 rule)
+    selected refit without duration/RMS/loudness features: acc 0.892 [0.746, 0.970] (33/37), floor 0.568, sens 0.750, spec 1.000, AUC 0.863 [0.711, 0.982]
+    folds where the selected family had such features: 5/15 (V-B and V-D have none; those folds keep the selected model unchanged. wav2vec2's feature extractor normalises each window to zero mean / unit variance, WavLM-base-plus's does not)
+    McNemar vs selected: 0 vs 0, exact p = 1.0000
+
+WITHIN-PERSON TASK FUSION (secondary): KCL ReadText + SpontaneousDialogue, mean person log-odds
+  persons in both 36, ReadText only 1, dialogue only 0
+  dialogue selected model alone acc 0.861 [0.705, 0.953] (31/36), floor 0.583, sens 0.733, spec 0.952, AUC 0.819 [0.644, 0.963]
+  dialogue families picked: VA_svm 3, VD_w2v_final_lr 2, VD_w2v_mid_lr 3, VD_wavlm_final_lr 1, VD_wavlm_mid_lr 5, VE_svm 1
+  ReadText selected, same persons acc 0.889 [0.739, 0.969] (32/36), floor 0.583, sens 0.733, spec 1.000, AUC 0.870 [0.733, 0.988]
+  fused                         acc 0.861 [0.705, 0.953] (31/36), floor 0.583, sens 0.733, spec 0.952, AUC 0.848 [0.684, 0.993]
+  McNemar fused vs ReadText: 0 vs 1, exact p = 1.0000
+
+FIGURES: results\fig_r7_voice_candidates.png, results\fig_r7_fourclass_cm.png
