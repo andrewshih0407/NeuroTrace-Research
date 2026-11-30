@@ -1,0 +1,18 @@
+NeuroTrace Round 10b: condition-robust voice model (rules in r10b_robust.py docstring)
+
+KCL ReadText recordings used: 73; persons dropped (no full window of speech or silence): none
+
+R1  KCL 5x3 person-split CV
+  Round 8 PRIMARY (same persons): AUC 0.946 [0.859, 1.000], one-sided p 0.0000, n = 16 PD / 21 HC
+  Robust model:                   AUC 0.905 [0.761, 0.994], one-sided p 0.0000, n = 16 PD / 21 HC
+  Robust model accuracy 0.865, sens 0.750, spec 0.952
+  AUC difference robust - R8: -0.042 [-0.140, +0.018]  ->  keeps performance
+
+R2  KCL condition reliance (fold models fed silence-only input of test persons)
+  Round 8 PRIMARY on silence: AUC 0.661 [0.455, 0.847], one-sided p 0.0505, n = 16 PD / 21 HC
+  Robust model on silence:    AUC 0.565 [0.372, 0.748], one-sided p 0.2549, n = 16 PD / 21 HC  ->  no condition reliance shown in KCL
+
+R3  EXPLORATORY (Italian data already seen in Round 9/9b; not an independent external test)
+  frozen robust model, Italian speech input:  AUC 0.479 [0.286, 0.662], one-sided p 0.5928, n = 17 PD / 21 HC
+  frozen robust model, Italian silence input: AUC 0.437 [0.253, 0.623], one-sided p 0.7502, n = 17 PD / 21 HC
+  (Round 9 E1 frozen R8 model: speech 0.759, silence-only 0.706)

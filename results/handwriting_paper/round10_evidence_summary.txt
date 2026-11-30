@@ -1,0 +1,12 @@
+NeuroTrace Round 10 evidence report (rules in paper_round10_report.py docstring)
+
+1000-permutation tests (fresh rng 2027; whole pipeline rerun per permutation)
+  HandPD meander           observed AUC 0.926; null mean 0.489, 95th 0.643, max 0.779; p = 0.0010; Holm-adjusted p = 0.0040 (significant at 0.05); Bonferroni k_max = 50
+  Zham spiral + wave       observed AUC 0.913; null mean 0.505, 95th 0.723, max 0.923; p = 0.0020; Holm-adjusted p = 0.0040 (significant at 0.05); Bonferroni k_max = 25
+  KCL reading              observed AUC 0.946; null mean 0.489, 95th 0.693, max 0.857; p = 0.0010; Holm-adjusted p = 0.0040 (significant at 0.05); Bonferroni k_max = 50
+  KCL reading + dialogue   observed AUC 0.902; null mean 0.491, 95th 0.709, max 0.857; p = 0.0010; Holm-adjusted p = 0.0040 (significant at 0.05); Bonferroni k_max = 50
+
+Learning curves (person AUC, mean +/- SD over 5 draws of training persons; 1.0 = full model)
+  zham_fusion: f=0.25: 0.837+/-0.046, f=0.5: 0.856+/-0.010, f=0.75: 0.913+/-0.030, f=1.0: 0.913+/-0.000
+  handpd_meander: f=0.25: 0.903+/-0.027, f=0.5: 0.914+/-0.017, f=0.75: 0.927+/-0.013, f=1.0: 0.926+/-0.000
+  kcl_reading: f=0.25: 0.884+/-0.024, f=0.5: 0.911+/-0.027, f=0.75: 0.928+/-0.009, f=1.0: 0.946+/-0.000

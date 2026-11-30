@@ -15,8 +15,11 @@ $logs = "$PSScriptRoot\results_cv\paper"
 
 function Invoke-Step([string]$dir, [string]$log, [string[]]$pyArgs) {
     Push-Location $dir
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"   # PS 5.1 turns native stderr (e.g. transformers warnings) into errors
     try {
-        & $py -u @pyArgs 2>&1 | Out-File -Append -Encoding utf8 "$logs\$log"
+        & $py -u @pyArgs 2>&1 | ForEach-Object { "$_" } | Out-File -Append -Encoding utf8 "$logs\$log"
+        $ErrorActionPreference = $old
         if ($LASTEXITCODE -ne 0) { throw "$($pyArgs -join ' ') failed (exit $LASTEXITCODE); see $logs\$log" }
     } finally { Pop-Location }
 }
