@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "NeuroTrace: screening for Parkinson's disease from handwriting and voice"
+type: software
+authors:
+  - family-names: Shih
+    given-names: Andrew
+  - family-names: Cruz-Mondragon
+    given-names: Luis
+license: MIT
+repository-code: "https://github.com/andrewshih0407/NeuroTrace-Research"
+date-released: 2026-12-09
+keywords:
+  - parkinsons-disease
+  - machine-learning
+  - handwriting-analysis
+  - speech-analysis
+  - reproducibility
+  - pre-registration
